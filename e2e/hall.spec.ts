@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { STOP_IDS } from '../src/content/schema.ts';
+import { insideHall } from '../src/scene/layout.ts';
 import { cameraAt, STOPS } from '../src/scene/stops.ts';
 
 const canvas = (page: Page) => page.locator('canvas');
@@ -58,10 +59,49 @@ test('reset returns to the starting view after orbit and zoom', async ({ page })
   await arrivesAt(page, 2);
 });
 
+test('the view goes all the way round an exhibit, shifts a little, and comes back', async ({ page }) => {
+  const stop = STOPS['walmsley-tablecloth'];
+  const position = async () => ((await canvas(page).getAttribute('data-camera')) ?? '').split(',').map(Number) as [number, number, number];
+  const drag = async (dx: number, dy: number, button: 'left' | 'right') => {
+    await page.mouse.move(700, 300);
+    await page.mouse.down({ button });
+    await page.mouse.move(700 + dx, 300 + dy, { steps: 4 });
+    await page.mouse.up({ button });
+  };
+  await page.goto(HALL);
+  await stopButton(page, 2).click();
+  await arrivesAt(page, 2);
+  // A drag as long as the canvas is high is one full turn.
+  await drag(page.viewportSize()!.height / 2, 0, 'left');
+  // Behind the cloth, between it and the glass.
+  await expect.poll(async () => (await position())[0]).toBeLessThan(stop.target[0] - 2);
+  expect(insideHall(await position())).toBe(true);
+
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await arrivesAt(page, 2);
+  const [x, y, z] = await position();
+  for (let i = 0; i < 6; i++) await drag(400, 0, 'right');
+  await expect.poll(async () => Math.abs((await position())[2] - z)).toBeGreaterThan(stop.pan[2] - 0.1);
+  await page.waitForTimeout(500);
+  const shifted = await position();
+  expect(Math.abs(shifted[2] - z)).toBeLessThan(stop.pan[2] + 0.1);
+  expect(Math.hypot(shifted[0] - x, shifted[1] - y)).toBeLessThan(0.5);
+
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await arrivesAt(page, 2);
+});
+
 test('animated moves end at the newest stop when several are chosen quickly', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(HALL);
   await arrivesAt(page, 0);
+  // Leaving from behind an exhibit goes round it first.
+  await stopButton(page, 5).click();
+  await arrivesAt(page, 5);
+  await page.mouse.move(700, 300);
+  await page.mouse.down();
+  await page.mouse.move(700 + page.viewportSize()!.height / 2, 300, { steps: 4 });
+  await page.mouse.up();
   for (const i of [1, 4, 2, 6, 3]) await stopButton(page, i).click();
   await arrivesAt(page, 3);
 });

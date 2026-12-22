@@ -25,6 +25,23 @@ export const VAULT_RADIUS = NAVE_HALF;
 export const AISLE_HEIGHT = 8;
 export const NAVE_HEIGHT = 17;
 
+/** Where the columns stand, by row. The transept is clear of them from wall to wall. */
+export const COLUMN_ROWS = Array.from({ length: BAYS + 1 }, (_, i) => -i * BAY)
+  .filter((z) => z >= TRANSEPT_FRONT - 0.1 || z <= TRANSEPT_BACK + 0.1)
+  .map((z) => ({ z, isTranseptWall: Math.abs(z - TRANSEPT_FRONT) < 0.1 || Math.abs(z - TRANSEPT_BACK) < 0.1 }));
+
+/** The transept was built around elms already growing in Hyde Park. */
+export const ELMS = [
+  { x: -15, z: TRANSEPT_Z - 7.6, height: 14, seed: 11 },
+  { x: -17.5, z: TRANSEPT_Z + 7.4, height: 13, seed: 23 },
+];
+
+/** What the camera must go round when it circles an exhibit, seen from above. */
+export const obstacles = [
+  ...COLUMN_ROWS.flatMap(({ z }) => [-AISLE_OUTER, -NAVE_HALF, NAVE_HALF, AISLE_OUTER].map((x) => ({ x, z, radius: 0.6 }))),
+  ...ELMS.map(({ x, z, height }) => ({ x, z, radius: height * 0.33 })),
+];
+
 const AISLE_X = 2 * BAY;
 
 export const EXHIBIT_POSITIONS: Record<ExhibitId, Vec3> = {

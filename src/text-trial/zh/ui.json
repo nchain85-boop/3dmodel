@@ -5,7 +5,7 @@
   "stops": { "overview": "总览", "reactions": "评论" },
   "stopListLabel": "展厅位置",
   "resetView": "重置视角",
-  "help": "拖动可环视，滚动可缩放。",
+  "help": "拖动可环视，滚动可缩放，按住右键拖动可平移。",
   "categories": {
     "machinery": "机械",
     "textiles": "纺织",

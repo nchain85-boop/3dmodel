@@ -1,24 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { type ExhibitId, STOP_IDS, type StopId } from '../content/schema.ts';
-import { insideHall, PLINTHS, type Vec3 } from './layout.ts';
+import { STOP_IDS } from '../content/schema.ts';
+import { insideHall, obstacles, type Vec3 } from './layout.ts';
+import { canGoRound, clearOf, ringAround, within } from './orbit.ts';
 import { cameraAt, pathPoint, STOPS } from './stops.ts';
 
-const distance = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** The overview looks at the hall itself, so only the other stops have something to bump into. */
 const solid = STOP_IDS.filter((id) => id !== 'overview');
-
-/** Wide, flat exhibits, with their height above the plinth. A box fits them better than a ball. */
-const FLAT: Partial<Record<StopId, number>> = { 'pugin-armoire': 2.45, 'walmsley-tablecloth': 2.87 };
-
-/** True when a point is clear of an exhibit. */
-function clearOf(p: Vec3, id: StopId) {
-  const { target, exhibitRadius } = STOPS[id];
-  const tall = FLAT[id];
-  if (tall === undefined) return distance(p, target) > exhibitRadius;
-  const { width, height, depth } = PLINTHS[id as ExhibitId]!;
-  const room = 0.3;
-  return Math.abs(p[0] - target[0]) > depth / 2 + room || Math.abs(p[2] - target[2]) > width / 2 + room || p[1] > height + tall + room;
-}
 
 it('has the eight stops in teaching order', () => {
   expect(Object.keys(STOPS)).toEqual([...STOP_IDS]);
@@ -57,4 +44,44 @@ it('starts and ends each move exactly at the stops', () => {
   const b = cameraAt(STOPS['gueyton-casket']);
   pathPoint(a, b, 0).forEach((n, i) => expect(n).toBeCloseTo(a[i]!));
   pathPoint(a, b, 1).forEach((n, i) => expect(n).toBeCloseTo(b[i]!));
+});
+
+describe.each(STOP_IDS.filter(canGoRound))('going round %s', (id) => {
+  const s = STOPS[id];
+  const shifts = [-1, 0, 1].flatMap((x) => [-1, 0, 1].flatMap((y) => [-1, 0, 1].map((z): Vec3 => [x, y, z])));
+
+  it('is clear of the walls, the columns and every exhibit on all sides, wherever the view is shifted', () => {
+    const trouble: string[] = [];
+    for (const shift of shifts) {
+      const target = s.target.map((n, i) => n + shift[i]! * s.pan[i]!) as [number, number, number];
+      for (const polar of [s.polarMin, s.polar, s.polarMax]) {
+        const ring = ringAround(id, target, polar);
+        for (let degrees = 0; degrees < 360; degrees += 3) {
+          const azimuth = (degrees * Math.PI) / 180;
+          const range = ring(azimuth);
+          for (const distance of [range.near, range.far]) {
+            const p = cameraAt({ ...s, target }, { azimuth, polar, distance });
+            const isClear =
+              insideHall(p, 0.2) &&
+              obstacles.every(({ x, z }) => Math.hypot(p[0] - x, p[2] - z) > 0.45) &&
+              solid.every((other) => clearOf(p, other));
+            if (!isClear) trouble.push(`shift ${shift}, ${degrees} degrees, polar ${polar.toFixed(2)}, distance ${distance.toFixed(2)}: ${p.map((n) => n.toFixed(1))}`);
+          }
+        }
+      }
+    }
+    expect(trouble).toEqual([]);
+  });
+
+  it('leaves the starting view as it is', () => {
+    expect(within(s.distance, ringAround(id, s.target, s.polar)(s.azimuth))).toBe(s.distance);
+  });
+
+  it('changes the distance smoothly from side to side', () => {
+    const ring = ringAround(id, s.target, s.polar);
+    for (let degrees = 0; degrees < 360; degrees++) {
+      const [a, b] = [degrees, degrees + 1].map((d) => within(s.distance, ring((d * Math.PI) / 180)));
+      expect(Math.abs(a! - b!), `${degrees} degrees`).toBeLessThan(0.75);
+    }
+  });
 });

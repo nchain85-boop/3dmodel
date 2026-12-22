@@ -27,6 +27,7 @@ header { position: absolute; top: 0; left: 0; padding: 0.9rem 1.4rem 0.8rem 2rem
 h1 { font-size: 1.75rem; }
 header p { color: var(--ink-soft); }
 .help { display: flex; align-items: center; gap: 1rem; position: absolute; top: 0; right: var(--panel); padding: 0.6rem 1.2rem 0.6rem 1.2rem; background: var(--paper); }
+@media (max-width: 1180px) { .help p { display: none; } }
 #fps:not(:empty) { position: absolute; top: 4rem; right: var(--panel); padding: 0.3rem 2rem 0.3rem 1.2rem; background: var(--ink); color: var(--paper); }
 
 .caption { position: absolute; left: 2rem; bottom: 5.3rem; max-width: 21rem; padding: 0.8rem 1.2rem; background: var(--paper); border-left: 0.35rem solid var(--rule); }

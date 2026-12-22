@@ -29,6 +29,7 @@ export const BUILD_VIEW: Stop = {
   distance: buildDistance(0),
   distanceMin: 50,
   distanceMax: 180,
+  pan: [0, 0, 0],
 };
 
 /** The point on each part that its label line leads to, before the part is lifted. */

@@ -12,6 +12,7 @@ import {
   AISLE_OUTER,
   BAY,
   BAYS,
+  COLUMN_ROWS,
   HALL_LENGTH,
   NAVE_HALF,
   NAVE_HEIGHT,
@@ -65,7 +66,6 @@ function girder(out: BufferGeometry[], a: Vector3, b: Vector3, depth = 0.95) {
 }
 
 const isInsideTransept = (z: number) => z < TRANSEPT_FRONT - 0.1 && z > TRANSEPT_BACK + 0.1;
-const isTranseptWall = (z: number) => Math.abs(z - TRANSEPT_FRONT) < 0.1 || Math.abs(z - TRANSEPT_BACK) < 0.1;
 
 function buildIron() {
   const columns: BufferGeometry[] = [];
@@ -79,11 +79,7 @@ function buildIron() {
       if (y <= height) capitals.push(new CylinderGeometry(0.34, 0.26, 0.5, 8).toNonIndexed().translate(x, y - 0.25, z));
   };
 
-  for (let i = 0; i <= BAYS; i++) {
-    const z = -i * BAY;
-    // The transept is clear of columns from wall to wall.
-    if (isInsideTransept(z)) continue;
-    const wall = isTranseptWall(z);
+  for (const { z, isTranseptWall: wall } of COLUMN_ROWS) {
     for (const side of SIDES) {
       column(side * NAVE_HALF, z, wall ? VAULT_SPRING : NAVE_HEIGHT);
       column(side * AISLE_OUTER, z, wall ? VAULT_SPRING : AISLE_HEIGHT);

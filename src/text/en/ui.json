@@ -7,7 +7,7 @@
   },
   "stopListLabel": "Places in the hall",
   "resetView": "Reset view",
-  "help": "Drag to look around. Scroll to zoom.",
+  "help": "Drag to look around. Scroll to zoom. Right-drag to shift the view.",
   "sceneLabel": "3D view of the Crystal Palace hall",
   "simplified": "This hall is simplified for teaching. It is not a full reconstruction.",
   "shownLarger": "Shown at {scale} times actual size",

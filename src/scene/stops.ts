@@ -7,7 +7,8 @@ export interface Stop {
   /** The camera never comes closer than this to the target. */
   exhibitRadius: number;
   azimuth: number;
-  /** How far the user can orbit to each side. */
+  /** How far round to each side counts as the front, from where the camera can leave in a straight line.
+   * In the overview it is also as far as the user can turn. */
   azimuthRange: number;
   polar: number;
   polarMin: number;
@@ -15,6 +16,8 @@ export interface Stop {
   distance: number;
   distanceMin: number;
   distanceMax: number;
+  /** How far the user can shift the view from the middle of the exhibit, along x, y and z. */
+  pan: Vec3;
 }
 
 export const FIELD_OF_VIEW = 58;
@@ -22,7 +25,7 @@ export const FIELD_OF_VIEW = 58;
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 
 /** Exhibits in the aisles are seen from the nave. */
-function aisleStop([x, , z]: Vec3, lookAtHeight: number, exhibitRadius: number, distance: number): Stop {
+function aisleStop([x, , z]: Vec3, lookAtHeight: number, exhibitRadius: number, distance: number, pan: Vec3): Stop {
   return {
     target: [x, lookAtHeight, z],
     exhibitRadius,
@@ -34,6 +37,7 @@ function aisleStop([x, , z]: Vec3, lookAtHeight: number, exhibitRadius: number, 
     distance,
     distanceMin: exhibitRadius + 1,
     distanceMax: 10.5,
+    pan,
   };
 }
 
@@ -51,9 +55,10 @@ export const STOPS: Record<StopId, Stop> = {
     distance: 23.5,
     distanceMin: 14,
     distanceMax: 24,
+    pan: [0, 0, 0],
   },
-  'nasmyth-steam-hammer': { ...aisleStop(at('nasmyth-steam-hammer'), 2.55, 2.9, 7), distanceMin: 3.4 },
-  'walmsley-tablecloth': { ...aisleStop(at('walmsley-tablecloth'), 1.75, 1.6, 5.4), distanceMin: 1.5 },
+  'nasmyth-steam-hammer': { ...aisleStop(at('nasmyth-steam-hammer'), 2.55, 2.9, 7, [0.4, 1.3, 1.4]), distanceMin: 2.2 },
+  'walmsley-tablecloth': { ...aisleStop(at('walmsley-tablecloth'), 1.75, 1.6, 5.4, [0.3, 0.9, 1.1]), distanceMin: 1.5 },
   'osler-crystal-fountain': {
     target: [0, 4.4, TRANSEPT_Z],
     exhibitRadius: 5,
@@ -65,12 +70,13 @@ export const STOPS: Record<StopId, Stop> = {
     distance: 13.5,
     distanceMin: 6.5,
     distanceMax: 23,
+    pan: [1.2, 2.2, 1.2],
   },
-  'minton-centrepiece': { ...aisleStop(at('minton-centrepiece'), 1.62, 0.85, 2.3), polar: rad(76), distanceMin: 1.15 },
-  'gueyton-casket': { ...aisleStop(at('gueyton-casket'), 1.45, 0.8, 2.4), polar: rad(74), distanceMin: 1.15 },
+  'minton-centrepiece': { ...aisleStop(at('minton-centrepiece'), 1.62, 0.85, 2.3, [0.2, 0.35, 0.3]), polar: rad(76), distanceMin: 1.15 },
+  'gueyton-casket': { ...aisleStop(at('gueyton-casket'), 1.45, 0.8, 2.4, [0.2, 0.3, 0.4]), polar: rad(74), distanceMin: 1.15 },
   // Close enough to read the carving.
-  'pugin-armoire': { ...aisleStop(at('pugin-armoire'), 1.6, 2.2, 6.1), distanceMin: 1.7 },
-  reactions: aisleStop(REACTIONS_POSITION, 1.6, 2, 6.5),
+  'pugin-armoire': { ...aisleStop(at('pugin-armoire'), 1.6, 2.2, 6.1, [0.3, 1, 1.2]), distanceMin: 1.7 },
+  reactions: aisleStop(REACTIONS_POSITION, 1.6, 2, 6.5, [0.3, 0.6, 0.6]),
 };
 
 export interface View {

@@ -5,7 +5,7 @@ import type { BuildingPart } from '../content/schema.ts';
 import { liftOf } from './buildView.ts';
 import { buildHall } from './hallGeometry.ts';
 import { Ink } from './Ink.tsx';
-import { AISLE_OUTER, BAY, HALL_LENGTH, TRANSEPT_OUTER, TRANSEPT_Z } from './layout.ts';
+import { AISLE_OUTER, BAY, ELMS, HALL_LENGTH, TRANSEPT_OUTER, TRANSEPT_Z } from './layout.ts';
 import { THEME } from './theme.ts';
 
 /** Repeatable numbers, so the boards and trees look the same on every visit. */
@@ -117,9 +117,9 @@ export function Hall() {
         </lineSegments>
       </Part>
       <Floor />
-      {/* The transept was built around elms already growing in Hyde Park. */}
-      <Elm x={-15} z={TRANSEPT_Z - 7.6} height={14} seed={11} />
-      <Elm x={-17.5} z={TRANSEPT_Z + 7.4} height={13} seed={23} />
+      {ELMS.map((elm) => (
+        <Elm key={elm.seed} {...elm} />
+      ))}
     </>
   );
 }
