@@ -338,7 +338,8 @@
     "teacherScript": "Find the frame of the cabinet first, then look at where the decoration sits. It follows the frame, the doors and the hinges. Pugin believed ornament should grow out of construction. Compare it with the tablecloth, where the picture covers everything. Ask the class: which decoration has a reason to be there?",
     "details": {
       "brass": "Brass hinges and handles",
-      "oak": "Carved oak"
+      "oak": "Carved oak",
+      "shields": "Painted shields"
     }
   }
 }

@@ -8,6 +8,7 @@ import {
   Vector2,
 } from 'three';
 import type { Exhibit } from '../content/schema.ts';
+import { armoireParts } from './armoire.ts';
 import { Ink } from './Ink.tsx';
 import { THEME } from './theme.ts';
 
@@ -48,8 +49,8 @@ function Turned({ profile, y = 0, sides = 24, main, ink, opacity }: Tones & { pr
   return <Ink geometry={geometry} color={main} ink={ink} position-y={y} opacity={opacity} angle={12} />;
 }
 
-export function Plinth({ width, height, depth }: { width: number; height: number; depth: number }) {
-  const tones = { main: THEME.stand, ink: THEME.ink };
+export function Plinth({ width, height, depth, selected }: { width: number; height: number; depth: number; selected: boolean }) {
+  const tones = selected ? { main: THEME.selected, ink: THEME.selectedInk } : { main: THEME.stand, ink: THEME.ink };
   return (
     <>
       <Block {...tones} size={[width, height, depth]} at={[0, height / 2, 0]} />
@@ -193,23 +194,16 @@ function Casket(t: Tones) {
   );
 }
 
-function Armoire(t: Tones) {
+/** A detailed model keeps its own colours. Its plinth shows that it is selected. */
+function Armoire() {
+  const { oak, carving, brass, lining, shield } = armoireParts();
   return (
     <>
-      <Block {...t} size={[3.08, 0.18, 0.61]} at={[0, 0.09, 0]} />
-      <Block {...t} size={[2.96, 1.95, 0.55]} at={[0, 1.15, 0]} />
-      <Block {...t} size={[3.08, 0.1, 0.61]} at={[0, 2.15, 0]} />
-      {[-1, 0, 1].map((x) => (
-        <group key={x} position={[x * 0.97, 0, 0.29]}>
-          <Block {...t} color={THEME.timber} size={[0.8, 0.72, 0.03]} at={[0, 0.62, 0]} />
-          <Block {...t} color={THEME.timber} size={[0.8, 0.98, 0.03]} at={[0, 1.55, 0]} />
-          <Block {...t} color={THEME.capital} size={[0.7, 0.03, 0.03]} at={[0, 1.85, 0.02]} />
-          <Block {...t} color={THEME.capital} size={[0.7, 0.03, 0.03]} at={[0, 1.25, 0.02]} />
-        </group>
-      ))}
-      {Array.from({ length: 13 }, (_, i) => (
-        <Drum key={i} {...t} top={0} bottom={0.09} height={0.23} sides={4} at={[-1.44 + i * 0.24, 2.315, 0.2]} />
-      ))}
+      <Ink geometry={oak} color={THEME.oak} angle={62} />
+      <Ink geometry={carving} color={THEME.carving} angle={62} inkOpacity={0.35} />
+      <Ink geometry={brass} color={THEME.brass} angle={62} inkOpacity={0.35} />
+      <Ink geometry={lining} color={THEME.lining} />
+      <Ink geometry={shield} color={THEME.paper} />
     </>
   );
 }

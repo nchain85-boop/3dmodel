@@ -68,7 +68,7 @@ export const STOPS: Record<StopId, Stop> = {
   },
   'minton-centrepiece': aisleStop(at('minton-centrepiece'), 1.7, 1.3, 5),
   'gueyton-casket': aisleStop(at('gueyton-casket'), 1.5, 1.3, 4.5),
-  'pugin-armoire': aisleStop(at('pugin-armoire'), 1.6, 2.2, 7),
+  'pugin-armoire': aisleStop(at('pugin-armoire'), 1.6, 2.2, 6.1),
   reactions: aisleStop(REACTIONS_POSITION, 1.6, 2, 6.5),
 };
 
