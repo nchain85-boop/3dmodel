@@ -17,6 +17,8 @@ export interface Stop {
   distanceMax: number;
 }
 
+export const FIELD_OF_VIEW = 58;
+
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 
 /** Exhibits in the aisles are seen from the nave. */

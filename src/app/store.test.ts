@@ -18,3 +18,19 @@ it('resets the view without leaving the stop', () => {
   useApp.getState().reset();
   expect(useApp.getState()).toMatchObject({ stop: 'pugin-armoire', resetCount: 1 });
 });
+
+it('closes the panel at another stop but not at the same one', () => {
+  useApp.getState().openExhibit('walmsley-tablecloth');
+  useApp.getState().goTo('walmsley-tablecloth');
+  expect(useApp.getState().panel).toBe('summary');
+  useApp.getState().goTo('pugin-armoire');
+  expect(useApp.getState().panel).toBe('closed');
+});
+
+it('steps back from the expanded view to the summary, then closes', () => {
+  useApp.getState().setPanel('expanded');
+  for (const expected of ['summary', 'closed', 'closed']) {
+    useApp.getState().stepBack();
+    expect(useApp.getState().panel).toBe(expected);
+  }
+});

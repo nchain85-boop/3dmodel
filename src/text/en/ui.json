@@ -37,5 +37,28 @@
       "name": "Reading stand",
       "detail": "What people said about the Exhibition"
     }
+  },
+  "readAbout": "Read about this exhibit",
+  "readMore": "Read more",
+  "backToSummary": "Back to summary",
+  "close": "Close",
+  "size": "{width} cm wide, {height} cm high",
+  "source": "Source",
+  "status": {
+    "verified": "Verified",
+    "to-be-checked": "To be checked"
+  },
+  "panel": {
+    "dateAndPlace": "Date and place",
+    "maker": "Maker",
+    "keywords": "Style",
+    "keyIdea": "Key idea",
+    "actualSize": "Actual size",
+    "materialsAndProcess": "Materials and process",
+    "historicalBackground": "Historical background",
+    "socialImpact": "Social impact",
+    "earlierLink": "What came before",
+    "laterLink": "What came after",
+    "discussionQuestion": "Discuss"
   }
 }

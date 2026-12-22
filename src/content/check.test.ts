@@ -44,6 +44,12 @@ describe('checkContent', () => {
     expect(checkContent(input)).toEqual(['text/zh/exhibits.json: walmsley-tablecloth.name is missing']);
   });
 
+  it('asks for a summary when an exhibit has expanded text', () => {
+    const input = shipped();
+    delete (input.text.en!.exhibits as Record<string, Entry>)['walmsley-tablecloth']!.keyIdea;
+    expect(checkContent(input).join()).toMatch(/walmsley-tablecloth.*key idea/);
+  });
+
   it('reports two exhibits with the same place in the route', () => {
     const input = shipped();
     (input.exhibits as Entry[])[1]!.order = 1;

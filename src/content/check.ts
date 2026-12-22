@@ -77,6 +77,8 @@ export function checkContent(input: ContentInput): string[] {
         problems.push(`text/en/exhibits.json: ${[e.id, ...i.path].join('.')}: ${i.message}`);
       continue;
     }
+    if (text.data.expanded && !(text.data.keywords && text.data.keyIdea))
+      problems.push(`text/en/exhibits.json: ${e.id}: expanded text also needs keywords and a key idea`);
     for (const [key, fact] of Object.entries(text.data.expanded ?? {})) {
       if (typeof fact === 'string') continue;
       const where = `text/en/exhibits.json: ${e.id}.expanded.${key}`;

@@ -1,6 +1,8 @@
-import { lazy, Suspense, useState } from 'react';
-import { exhibits, exhibitText, stopLabel, ui } from '../content/content.ts';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { exhibits, exhibitText, openableExhibit, stopLabel, ui } from '../content/content.ts';
 import { STOP_IDS } from '../content/schema.ts';
+import { ExhibitPanel } from './ExhibitPanel.tsx';
+import { Hotspots } from './Hotspots.tsx';
 import { useApp } from './store.ts';
 
 const Scene = lazy(() => import('../scene/Scene.tsx').then((m) => ({ default: m.Scene })));
@@ -31,7 +33,7 @@ function PlainList() {
 }
 
 function Caption() {
-  const stop = useApp((s) => s.stop);
+  const { stop, setPanel } = useApp();
   const { name, detail } = stopLabel(stop);
   const scale = exhibits.find((e) => e.id === stop)?.displayScale ?? 1;
   return (
@@ -39,6 +41,11 @@ function Caption() {
       <h2>{name}</h2>
       <p>{detail}</p>
       {scale > 1 && <p className="note">{ui.shownLarger.replace('{scale}', String(scale))}</p>}
+      {openableExhibit(stop) && (
+        <button type="button" id="read-about" onClick={() => setPanel('summary')}>
+          {ui.readAbout}
+        </button>
+      )}
       {stop === 'overview' && <p className="note">{ui.simplified}</p>}
     </section>
   );
@@ -62,6 +69,13 @@ function Toolbar() {
 
 export function App() {
   const [canDraw] = useState(hasWebGL);
+  const panel = useApp((s) => s.panel);
+  const stepBack = useApp((s) => s.stepBack);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && stepBack();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [stepBack]);
   const header = (
     <header>
       <h1>{ui.title}</h1>
@@ -76,19 +90,21 @@ export function App() {
       </>
     );
   return (
-    <>
+    <div className={panel === 'closed' ? 'app' : 'app with-panel'}>
       <div className="stage">
         <Suspense fallback={<p className="loading">{ui.loading}</p>}>
           <Scene />
         </Suspense>
+        <Hotspots />
       </div>
       {header}
       <p className="help">{ui.help}</p>
       <output id="fps" />
+      {panel !== 'closed' && <ExhibitPanel />}
       <div className="foot">
-        <Caption />
+        {panel === 'closed' && <Caption />}
         <Toolbar />
       </div>
-    </>
+    </div>
   );
 }

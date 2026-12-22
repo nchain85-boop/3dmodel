@@ -42,10 +42,10 @@
 - `checkContent(input: ContentInput): string[]` returns readable problems, empty when sound
 - `readContent(root: string): ContentInput` in `scripts/check-content.ts`
 
-- [ ] Write failing tests: the shipped files give `[]`; deleting `sourceId` from `ruskin-crystal-palace-1851` gives a problem naming that id and "source"; a direct quote without page and link is reported; a source id that does not exist is reported; a second language missing `walmsley-tablecloth.name` is reported as `text/zh/exhibits.json: walmsley-tablecloth.name`; exhibits have orders 1 to 6 with no repeats.
-- [ ] Implement schemas and `checkContent`; write the data files from the spec.
-- [ ] `npm run build` runs the content check first. Verify that a removed source makes it exit 1.
-- [ ] Commit.
+- [x] Write failing tests: the shipped files give `[]`; deleting `sourceId` from `ruskin-crystal-palace-1851` gives a problem naming that id and "source"; a direct quote without page and link is reported; a source id that does not exist is reported; a second language missing `walmsley-tablecloth.name` is reported as `text/zh/exhibits.json: walmsley-tablecloth.name`; exhibits have orders 1 to 6 with no repeats.
+- [x] Implement schemas and `checkContent`; write the data files from the spec.
+- [x] `npm run build` runs the content check first. Verify that a removed source makes it exit 1.
+- [x] Commit.
 
 ### Task 2: Hall layout and camera limits
 
@@ -57,8 +57,8 @@
 - `cameraAt(stop: Stop, o?: { azimuth?; polar?; distance? }): Vec3`
 - `pathPoint(from: Vec3, to: Vec3, t: number): Vec3`
 
-- [ ] Write failing tests: eight stops in the spec's order; for every stop, all combinations of least, starting and greatest azimuth, polar and distance satisfy `insideHall` with 0.3 m margin and lie outside `exhibitRadius`; for every pair of stops, 60 points along the path do the same for all exhibits.
-- [ ] Implement, then commit.
+- [x] Write failing tests: eight stops in the spec's order; for every stop, all combinations of least, starting and greatest azimuth, polar and distance satisfy `insideHall` with 0.3 m margin and lie outside `exhibitRadius`; for every pair of stops, 60 points along the path do the same for all exhibits.
+- [x] Implement, then commit.
 
 ### Task 3: Stop state
 
@@ -66,8 +66,8 @@
 
 **Interfaces — Produces:** `useApp` Zustand store with `stop: StopId`, `resetCount: number`, `goTo(stop)`, `reset()`.
 
-- [ ] Write failing tests: starts at `overview`; five quick `goTo` calls leave only the last; `reset` keeps the stop and raises `resetCount`.
-- [ ] Implement, then commit.
+- [x] Write failing tests: starts at `overview`; five quick `goTo` calls leave only the last; `reset` keeps the stop and raises `resetCount`.
+- [x] Implement, then commit.
 
 ### Task 4: The drawn hall
 
@@ -75,13 +75,13 @@
 
 **Interfaces — Consumes:** everything above. **Produces:** `buildHall(): HallParts` with separate `columns`, `capitals`, `girders`, `ribs`, `glass`, `sash` geometries, so the later "How it was built" view can move them apart.
 
-- [ ] Write browser tests at 1366 × 768 and 1920 × 1080: each of the eight buttons sets `aria-current` and moves the camera; Reset restores the starting camera after a drag; rapid clicks end at the last stop; toolbar does not overlap the header; no request leaves the site; no console errors; with WebGL blocked the exhibit list shows.
-- [ ] Port the hall from the approved preview. A model marked `glb` in the data loads that file instead of the placeholder.
-- [ ] Look at screenshots of all eight stops, fix what is wrong, then commit.
+- [x] Write browser tests at 1366 × 768 and 1920 × 1080: each of the eight buttons sets `aria-current` and moves the camera; Reset restores the starting camera after a drag; rapid clicks end at the last stop; toolbar does not overlap the header; no request leaves the site; no console errors; with WebGL blocked the exhibit list shows.
+- [x] Port the hall from the approved preview. A model marked `glb` in the data loads that file instead of the placeholder.
+- [x] Look at screenshots of all eight stops, fix what is wrong, then commit.
 
 ### Task 5: Publish
 
 **Files:** Create `.github/workflows/pages.yml`, `README.md`.
 
-- [ ] The workflow runs tests and the build, then publishes `dist`.
-- [ ] Push, turn on Pages, wait for the run, and open the public address in a browser test.
+- [x] The workflow runs tests and the build, then publishes `dist`.
+- [x] Push, turn on Pages, wait for the run, and open the public address in a browser test.

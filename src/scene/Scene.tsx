@@ -5,8 +5,9 @@ import { ui } from '../content/content.ts';
 import { CameraRig } from './CameraRig.tsx';
 import { Exhibits } from './ExhibitModel.tsx';
 import { Hall } from './Hall.tsx';
+import { HotspotPlacer } from './HotspotPlacer.tsx';
 import { TRANSEPT_Z } from './layout.ts';
-import { cameraAt, STOPS } from './stops.ts';
+import { cameraAt, FIELD_OF_VIEW, STOPS } from './stops.ts';
 import { THEME } from './theme.ts';
 
 /** Add ?fps to the address to measure speed on a classroom computer. */
@@ -58,7 +59,7 @@ export function Scene() {
       shadows="percentage"
       dpr={[1, 1.5]}
       frameloop={MEASURE ? 'always' : 'demand'}
-      camera={{ fov: 58, near: 0.1, far: 500, position: [...cameraAt(STOPS.overview)] }}
+      camera={{ fov: FIELD_OF_VIEW, near: 0.1, far: 500, position: [...cameraAt(STOPS.overview)] }}
       aria-label={ui.sceneLabel}
       role="img"
     >
@@ -69,6 +70,7 @@ export function Scene() {
       <Hall />
       <Exhibits selected={stop} />
       <CameraRig />
+      <HotspotPlacer />
       {MEASURE && <FrameCounter />}
     </Canvas>
   );
