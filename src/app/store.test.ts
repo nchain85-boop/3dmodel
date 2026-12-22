@@ -20,7 +20,7 @@ it('resets the view without leaving the stop', () => {
 });
 
 it('closes the panel at another stop but not at the same one', () => {
-  useApp.getState().openExhibit('walmsley-tablecloth');
+  useApp.getState().open('walmsley-tablecloth');
   useApp.getState().goTo('walmsley-tablecloth');
   expect(useApp.getState().panel).toBe('summary');
   useApp.getState().goTo('pugin-armoire');
@@ -33,4 +33,13 @@ it('steps back from the expanded view to the summary, then closes', () => {
     useApp.getState().stepBack();
     expect(useApp.getState().panel).toBe(expected);
   }
+});
+
+it.each(['reset', 'stepBack', 'showTimeline'] as const)('puts the hall back together on %s', (action) => {
+  useApp.getState().open('overview');
+  useApp.getState().setApart(0.7);
+  useApp.getState().togglePart('glass');
+  expect(useApp.getState().hiddenParts).toEqual(['glass']);
+  useApp.getState()[action]();
+  expect(useApp.getState()).toMatchObject({ apart: 0, hiddenParts: [] });
 });

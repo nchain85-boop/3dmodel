@@ -3,7 +3,54 @@
     "name": "Steam hammer",
     "dateAndPlace": "1851, Patricroft, near Manchester",
     "maker": "James Nasmyth",
-    "expanded": null
+    "expanded": {
+      "materialsAndProcess": {
+        "text": "An upright frame guides a heavy hammer-head, which hangs from the piston of a steam cylinder. Steam under the piston lifts the head. When the steam is released, the head falls on the hot metal.",
+        "sourceIds": [
+          "smg-hammer-model"
+        ],
+        "status": "verified"
+      },
+      "historicalBackground": {
+        "text": "Nasmyth devised his hammer in 1839 and patented it in 1842. Others worked on the same idea, and a French engineer, François Bourdon, disputed who had it first. At the Exhibition, Nasmyth's hammer won a Council Medal.",
+        "sourceIds": [
+          "smg-steam-hammer",
+          "smg-hammer-model",
+          "jury-class-6"
+        ],
+        "status": "verified"
+      },
+      "socialImpact": {
+        "text": "The hammer shaped pieces of wrought iron that were very large, yet its blow could be controlled. Nasmyth showed this by cracking the top of an egg in a wine glass without breaking the glass.",
+        "sourceIds": [
+          "smg-steam-hammer"
+        ],
+        "status": "verified"
+      },
+      "earlierLink": {
+        "text": "One early task planned for it was forging the paddle shaft of Brunel's ship, the Great Britain.",
+        "sourceIds": [
+          "smg-steam-hammer"
+        ],
+        "status": "verified"
+      },
+      "laterLink": {
+        "text": "Later reformers did not all reject machines. William Morris objected most to the division of labour, which cut workers off from the thing they made.",
+        "sourceIds": [
+          "vam-arts-crafts"
+        ],
+        "status": "verified"
+      },
+      "discussionQuestion": "Compare this machine with the other exhibits. Which one looks most modern to you, and why?"
+    },
+    "keywords": [
+      "Functional",
+      "Plain",
+      "Exposed structure",
+      "Powerful"
+    ],
+    "keyIdea": "Its shape comes from its work, and each main part has a job to do. Can a machine be good design if beauty was not the aim?",
+    "teacherScript": "Start with the frame. Two legs stand apart so that people can reach the work between them. The hammer-head runs up and down in the middle. What you see are mostly working parts. Remember this shape, because the next exhibits are covered in decoration. Ask the class: is this object designed, or only engineered?"
   },
   "walmsley-tablecloth": {
     "name": "Jacquard tablecloth showing the Crystal Palace",
@@ -67,24 +114,206 @@
       "Monumental"
     ],
     "keyIdea": "Iron bars inside the glass carry the weight, but visitors saw only glass. Should a design show how it stands up?",
-    "expanded": null
+    "expanded": {
+      "materialsAndProcess": {
+        "text": "Moulded and cut glass, fixed around iron bars that were hidden inside the glass shafts. The fountain is said to have needed about four tons of glass.",
+        "sourceIds": [
+          "spillman-osler"
+        ],
+        "status": "verified"
+      },
+      "historicalBackground": {
+        "text": "Follett Osler proposed the fountain to the organisers, and they accepted it. It stood 27 feet (8.2 m) high at the centre of the Crystal Palace.",
+        "sourceIds": [
+          "spillman-osler"
+        ],
+        "status": "verified"
+      },
+      "socialImpact": {
+        "text": "A tax on glass had made it expensive. In 1845 the prime minister, Robert Peel, proposed ending the tax. He argued that cheaper glass would help manufacturers and poorer households.",
+        "sourceIds": [
+          "hansard-glass-1845"
+        ],
+        "status": "verified"
+      },
+      "earlierLink": {
+        "text": "Osler's firm was founded in Birmingham in 1807, long before this giant showpiece.",
+        "sourceIds": [
+          "spillman-osler"
+        ],
+        "status": "verified"
+      },
+      "laterLink": {
+        "text": "The Crystal Palace moved to Sydenham in south London, and the fountain was lost when it burned down in 1936. By 1900 glass was central to Art Nouveau, in the work of Émile Gallé and Louis Comfort Tiffany.",
+        "sourceIds": [
+          "spillman-osler",
+          "lfb-crystal-palace",
+          "vam-art-nouveau"
+        ],
+        "status": "verified"
+      },
+      "discussionQuestion": "The iron is hidden here, but the building around it shows its iron openly. Which approach is more honest?"
+    },
+    "teacherScript": "This stood at the very centre of the building, more than eight metres high. It looks as if glass alone is holding it up. In fact, iron bars run inside the glass. Now look up at the building, where the iron is in plain view. Ask the class: should a design show how it stands up?"
   },
   "minton-centrepiece": {
     "name": "“Victoria pierced” centrepiece",
     "dateAndPlace": "1851, Stoke-on-Trent",
     "maker": "Minton. Modelled by Pierre-Emile Jeannest, painted by Thomas Kirkby.",
-    "expanded": null
+    "expanded": {
+      "materialsAndProcess": {
+        "text": "Glazed bone china, painted and gilded, with figures in unglazed Parian, a porcelain that looks like marble. Minton had not combined the two materials before.",
+        "sourceIds": [
+          "vam-454-1854",
+          "vam-parian"
+        ],
+        "status": "verified"
+      },
+      "historicalBackground": {
+        "text": "This is a replica of part of a 116-piece dessert service shown in 1851. Queen Victoria bought the service as a diplomatic gift, and it is now in the Hofburg in Vienna. The replica was made for the Museum of Manufactures, now the V&A.",
+        "sourceIds": [
+          "vam-454-1854"
+        ],
+        "status": "verified"
+      },
+      "socialImpact": {
+        "text": "Critics disagreed. The jury praised its original design and harmony. Others said that mixing Parian and porcelain spoiled its unity.",
+        "sourceIds": [
+          "vam-454-1854"
+        ],
+        "status": "verified"
+      },
+      "earlierLink": {
+        "text": "Its turquoise was compared with the porcelain of old Sèvres in France.",
+        "sourceIds": [
+          "vam-454-1854"
+        ],
+        "status": "verified"
+      },
+      "laterLink": {
+        "text": "Parian made sculpture affordable for middle-class homes. Later, the Arts and Crafts Exhibition Society rejected the heavy ornament and poor understanding of materials seen in many 1851 exhibits.",
+        "sourceIds": [
+          "vam-parian",
+          "vam-arts-crafts"
+        ],
+        "status": "verified"
+      },
+      "discussionQuestion": "The 1851 critics disagreed about mixing materials. Which side do you take, and what in the object supports you?"
+    },
+    "keywords": [
+      "Figurative",
+      "Pierced",
+      "Gilded",
+      "Mixed materials"
+    ],
+    "keyIdea": "New materials let one object be sculpture, painting and tableware at once. Does combining them add richness or confusion?",
+    "teacherScript": "First, notice that we have doubled its size. The real one is 71 centimetres high. It held fruit or sweets, but it was mostly there to be admired. The white figures look like marble, and the bowls are painted and gilded. Critics in 1851 argued about this mix. Ask the class: does it look like one design, or several?"
   },
   "gueyton-casket": {
     "name": "Jewelled silver casket",
     "dateAndPlace": "About 1851, Paris",
     "maker": "Alexandre Gueyton",
-    "expanded": null
+    "expanded": {
+      "materialsAndProcess": {
+        "text": "Oxidised silver, which is darkened on purpose, with silver gilt, rubies and half pearls.",
+        "sourceIds": [
+          "vam-155-1852"
+        ],
+        "status": "verified"
+      },
+      "historicalBackground": {
+        "text": "Gueyton showed the casket in 1851 and won a Council Medal. The new Museum of Manufactures bought it at the Exhibition for £36.",
+        "sourceIds": [
+          "vam-155-1852"
+        ],
+        "status": "verified"
+      },
+      "socialImpact": {
+        "text": "The museum's buyers admired the surface decoration but found the overall form too much like architecture. They bought it for designers and manufacturers to learn from.",
+        "sourceIds": [
+          "vam-155-1852",
+          "vam-building-museum"
+        ],
+        "status": "verified"
+      },
+      "earlierLink": {
+        "text": "Its Neo-Gothic style looks back to the Middle Ages, as Pugin's furniture in this hall does.",
+        "sourceIds": [
+          "vam-155-1852",
+          "vam-25-1852"
+        ],
+        "status": "verified"
+      },
+      "laterLink": {
+        "text": "Elkington of Birmingham later sold metal copies made by electrotyping, a process that builds up metal inside a mould. Copies like these were used to teach design students.",
+        "sourceIds": [
+          "vam-155-1852",
+          "vam-electrotype"
+        ],
+        "status": "verified"
+      },
+      "discussionQuestion": "If a factory can copy this casket exactly, what is still special about the original?"
+    },
+    "keywords": [
+      "Neo-Gothic",
+      "Architectural",
+      "Jewelled",
+      "Miniature"
+    ],
+    "keyIdea": "This jewelled box is shaped like a building. When does borrowing a form from the past give meaning, and when is it only costume?",
+    "teacherScript": "This is the smallest object in the hall, and we have made it six times larger. The real one is only 16 centimetres high. Look at its shape: it is a tiny building. The museum bought it as a good example, but its buyers also criticised the form. Ask the class: can an object be a good lesson and a flawed design at the same time?"
   },
   "pugin-armoire": {
     "name": "Carved oak armoire",
-    "dateAndPlace": "1850-1851, London",
+    "dateAndPlace": "1850–1851, London",
     "maker": "Designed by A. W. N. Pugin, made by J. G. Crace",
-    "expanded": null
+    "expanded": {
+      "materialsAndProcess": {
+        "text": "Carved oak with painted shields and brass panels, handles and hinges. The decoration emphasises the construction of the furniture and does not conceal it.",
+        "sourceIds": [
+          "vam-25-1852"
+        ],
+        "status": "verified"
+      },
+      "historicalBackground": {
+        "text": "Pugin designed it for the Medieval Court at the Great Exhibition, and Crace made it. He based it on the richest examples of medieval carved furniture.",
+        "sourceIds": [
+          "vam-25-1852"
+        ],
+        "status": "verified"
+      },
+      "socialImpact": {
+        "text": "It was the first piece of British furniture chosen for the Museum of Manufactures, and it cost £154. By 1933 taste had changed so much that the museum considered disposing of it.",
+        "sourceIds": [
+          "vam-25-1852"
+        ],
+        "status": "verified"
+      },
+      "earlierLink": {
+        "text": "Pugin was a leader of the Gothic Revival. He used the medieval period as a model of good design.",
+        "sourceIds": [
+          "vam-arts-crafts",
+          "vam-25-1852"
+        ],
+        "status": "verified"
+      },
+      "laterLink": {
+        "text": "William Morris also looked to the Middle Ages. In 1862 his firm showed the St George Cabinet, designed by Philip Webb, painted by Morris and medieval in inspiration.",
+        "sourceIds": [
+          "vam-arts-crafts",
+          "vam-st-george"
+        ],
+        "status": "verified"
+      },
+      "discussionQuestion": "Pugin's cabinet is as richly decorated as anything here. Why might reformers have accepted this ornament and rejected others?"
+    },
+    "keywords": [
+      "Gothic Revival",
+      "Carved",
+      "Visible construction",
+      "Heraldic"
+    ],
+    "keyIdea": "Pugin wanted ornament to draw attention to how a thing is made, not to hide it. This idea points towards Arts and Crafts.",
+    "teacherScript": "Find the frame of the cabinet first, then look at where the decoration sits. It follows the frame, the doors and the hinges. Pugin believed ornament should grow out of construction. Compare it with the tablecloth, where the picture covers everything. Ask the class: which decoration has a reason to be there?"
   }
 }

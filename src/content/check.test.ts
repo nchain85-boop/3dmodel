@@ -50,6 +50,20 @@ describe('checkContent', () => {
     expect(checkContent(input).join()).toMatch(/walmsley-tablecloth.*key idea/);
   });
 
+  it('reports a model file that does not exist', () => {
+    const input = shipped();
+    (input.exhibits as Entry[])[0]!.model = { kind: 'glb', file: 'hammer.glb' };
+    expect(checkContent(input)).toEqual([
+      'data/exhibits.json: nasmyth-steam-hammer: hammer.glb is not in public/models',
+    ]);
+  });
+
+  it('checks the sources of the building parts', () => {
+    const input = shipped();
+    (input.text.en!.ui as { build: { parts: Record<string, Entry> } }).build.parts.ribs!.sourceIds = ['nowhere'];
+    expect(checkContent(input)).toEqual(['text/en/ui.json: build.parts.ribs: unknown source "nowhere"']);
+  });
+
   it('reports two exhibits with the same place in the route', () => {
     const input = shipped();
     (input.exhibits as Entry[])[1]!.order = 1;

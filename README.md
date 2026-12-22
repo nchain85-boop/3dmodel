@@ -22,6 +22,18 @@ Every push to `main` tests, builds and publishes the page.
 
 To measure speed on a classroom computer, add `?fps` to the address.
 
+## Link to one place
+
+Add one of these to the address of the page:
+
+| Address | Opens |
+| --- | --- |
+| `#/great-exhibition/student/pugin-armoire` | The armoire |
+| `#/great-exhibition/student/pugin-armoire/read` | The armoire with its panel open |
+| `#/great-exhibition/student/overview/read` | "How it was built" |
+
+The exhibit names are the `id` values in `src/data/exhibits.json`.
+
 ## Change the content
 
 | What | Where |

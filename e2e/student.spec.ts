@@ -1,0 +1,115 @@
+import { expect, type Page, test } from '@playwright/test';
+import { EXHIBIT_IDS } from '../src/content/schema.ts';
+
+const HALL = '#/great-exhibition/student/';
+const canvas = (page: Page) => page.locator('canvas');
+const settled = (page: Page) => expect(canvas(page)).toHaveAttribute('data-moving', 'false', { timeout: 30_000 });
+const title = (page: Page) => page.getByRole('complementary').getByRole('heading', { level: 2 });
+const slider = (page: Page) => page.getByRole('slider', { name: 'Pull the hall apart' });
+
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
+test('starts at the timeline, and only the Great Exhibition opens', async ({ page }, info) => {
+  await page.goto('./');
+  await expect(page.getByRole('listitem')).toHaveCount(4);
+  await expect(page.getByText('Coming later')).toHaveCount(3);
+  const bars = await page.locator('.bar').evaluateAll((all) => all.map((b) => b.getBoundingClientRect().toJSON() as DOMRect));
+  for (const [i, bar] of bars.entries()) {
+    expect(bar.right).toBeLessThanOrEqual(page.viewportSize()!.width);
+    if (i > 0) expect(bar.top).toBeGreaterThanOrEqual(bars[i - 1]!.bottom);
+  }
+  await page.screenshot({ path: `test-results/student/${info.project.name}-timeline.png` });
+  await page.getByRole('button', { name: 'Enter the hall' }).click();
+  await settled(page);
+  expect(page.url()).toContain(`${HALL}overview`);
+});
+
+test('every exhibit opens from its own address, in any order', async ({ page }, info) => {
+  for (const id of EXHIBIT_IDS.toReversed()) {
+    await page.goto(`./${HALL}${id}/read`);
+    await settled(page);
+    await expect(title(page)).toBeVisible();
+    await page.screenshot({ path: `test-results/student/${info.project.name}-${id}.png` });
+    // The whole summary fits without scrolling.
+    expect(await page.locator('.panel-scroll').evaluate((e) => e.scrollHeight <= e.clientHeight)).toBe(true);
+    await page.getByRole('button', { name: 'Read more' }).click();
+    await expect(page.locator('.evidence')).toHaveCount(5);
+  }
+});
+
+test('the Back button returns to the last exhibit', async ({ page }) => {
+  await page.goto(`./${HALL}pugin-armoire/read`);
+  await expect(title(page)).toHaveText(/armoire/);
+  await page.getByRole('button', { name: '3 Glass' }).first().click();
+  await page.getByRole('button', { name: 'Read about this exhibit' }).click();
+  await expect(title(page)).toHaveText(/Fountain/);
+  await page.goBack();
+  await expect(title(page)).toHaveText(/armoire/);
+  await page.getByRole('button', { name: 'Timeline' }).click();
+  await expect(page.getByRole('button', { name: 'Enter the hall' })).toBeVisible();
+  await page.goBack();
+  await expect(title(page)).toHaveText(/armoire/);
+});
+
+test('labels can be switched off, and never overlap', async ({ page }) => {
+  await page.goto(`./${HALL}overview`);
+  await settled(page);
+  const boxes = await page
+    .locator('.hotspot, .caption')
+    .evaluateAll((all) =>
+      all.filter((l) => getComputedStyle(l).visibility === 'visible').map((l) => l.getBoundingClientRect().toJSON() as DOMRect),
+    );
+  expect(boxes.length).toBeGreaterThan(3);
+  boxes.forEach((a, i) =>
+    boxes.slice(i + 1).forEach((b) => {
+      expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
+    }),
+  );
+  await page.getByRole('button', { name: 'Labels' }).click();
+  await expect(page.locator('.hotspot')).toHaveCount(0);
+});
+
+test('the hall pulls apart, hides parts and comes back together', async ({ page }, info) => {
+  await page.goto(`./${HALL}overview`);
+  await settled(page);
+  const inside = await canvas(page).getAttribute('data-camera');
+  await page.getByRole('button', { name: 'See how it was built' }).click();
+  await settled(page);
+  await expect(page.locator('.part-labels p')).toHaveCount(4);
+  await expect(page.locator('.part-labels')).toContainText('Cast iron');
+  const whole = await canvas(page).getAttribute('data-camera');
+
+  // The arrow keys move the slider one step at a time.
+  await slider(page).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(slider(page)).toHaveValue('1');
+  await page.keyboard.press('End');
+  await expect(slider(page)).toHaveValue('100');
+  await expect(canvas(page)).not.toHaveAttribute('data-camera', whole!);
+  await page.screenshot({ path: `test-results/student/${info.project.name}-apart.png` });
+
+  for (const part of ['Glass', 'Transept ribs', 'Girders', 'Columns']) {
+    await page.getByRole('checkbox', { name: part }).uncheck();
+    await expect(page.locator('.part-labels p', { hasText: part })).toHaveCount(0);
+  }
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await settled(page);
+  await expect(slider(page)).toHaveValue('0');
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(4);
+  await expect(canvas(page)).toHaveAttribute('data-camera', whole!);
+
+  await page.keyboard.press('Escape');
+  await settled(page);
+  await expect(canvas(page)).toHaveAttribute('data-camera', inside!);
+});
+
+test('full screen turns on and off', async ({ page }) => {
+  await page.goto(`./${HALL}overview`);
+  const button = page.getByRole('button', { name: 'Full screen' });
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+});

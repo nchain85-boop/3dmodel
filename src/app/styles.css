@@ -36,15 +36,17 @@ header p { color: var(--ink-soft); }
 nav { display: flex; width: 100%; background: var(--paper); }
 button { min-height: 2.8rem; padding: 0.4rem 1rem; font: inherit; color: var(--paper); white-space: nowrap; background: var(--ink); border: 0; cursor: pointer; }
 button:hover { background: var(--ink-soft); }
-nav button { flex: 1 1 auto; padding-inline: 0.5rem; color: inherit; background: none; border-bottom: 0.3rem solid transparent; }
+nav button { flex: 1 1 auto; padding-inline: 0.3rem; color: inherit; background: none; border-bottom: 0.3rem solid transparent; }
 nav button:hover { background: var(--paper-deep); }
 button[aria-current] { border-bottom-color: var(--rule); font-weight: 600; background: var(--paper-deep); }
 button:focus-visible { outline: 0.18rem solid var(--ink); outline-offset: -0.25rem; }
+nav .first-tool { border-left: 1px solid var(--rule); }
+nav button[aria-pressed='true'] { border-bottom-color: var(--rule); }
 nav .reset { background: var(--ink); color: var(--paper); }
 nav .reset:hover { background: var(--ink-soft); }
 .reset:focus-visible { outline-color: var(--paper); }
 
-#read-about { margin-top: 0.7rem; }
+#open-panel { margin-top: 0.7rem; }
 .hotspot { position: absolute; top: 0; left: 0; visibility: hidden; min-height: 2.4rem; padding: 0.2rem 0.8rem; background: var(--paper); color: var(--ink); border: 0.12rem solid var(--ink); }
 .hotspot:hover { background: var(--ink); color: var(--paper); }
 
@@ -56,7 +58,7 @@ nav .reset:hover { background: var(--ink-soft); }
 .facts dt { color: var(--ink-soft); }
 .facts dd { margin: 0; }
 .facts .wide { grid-column: 1 / -1; }
-.key-idea { padding: 0.8rem 1rem 0.9rem; background: var(--paper-deep); }
+.key-idea { margin-top: 0.8rem; padding: 0.8rem 1rem 0.9rem; background: var(--paper-deep); }
 .key-idea p { font-size: 1.2rem; }
 .panel section { margin-top: 1.2rem; }
 .evidence { margin-top: 0.3rem; font-size: 1rem; }
@@ -67,6 +69,41 @@ nav .reset:hover { background: var(--ink-soft); }
 .actions { position: sticky; bottom: -1.4rem; display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.6rem; padding: 0.7rem 0 1rem; background: var(--paper); }
 .actions .quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 0.12rem var(--ink); }
 .actions .quiet:hover { background: var(--paper-deep); }
+
+.part-labels, .part-labels svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.part-labels line { stroke: var(--ink); stroke-width: 1.5; }
+.part-labels p { position: absolute; top: 0; left: 2rem; padding: 0.35rem 0.8rem; background: var(--paper); border-left: 0.25rem solid var(--rule); }
+.part-labels b { display: block; }
+
+.slider { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+.slider label { grid-column: 1 / -1; font-weight: 600; }
+.slider input { grid-column: 1 / -1; width: 100%; height: 2.4rem; }
+.slider span:last-child { text-align: right; }
+.panel input { accent-color: var(--ink); cursor: pointer; }
+.panel input:focus-visible { outline: 0.18rem solid var(--ink); outline-offset: 0.1rem; }
+fieldset { margin-top: 1rem; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 600; }
+.part { margin-top: 0.7rem; }
+.part label { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; cursor: pointer; }
+.part input { width: 1.3rem; height: 1.3rem; }
+
+.timeline { display: flex; flex-direction: column; min-height: 100%; padding: 2rem 2.5rem 1.4rem; }
+.timeline h1 { font-size: 2.6rem; }
+.purpose { max-width: 44rem; margin-top: 0.4rem; font-size: 1.2rem; }
+.chart { position: relative; flex: 1; min-height: 30rem; margin: 1.6rem 0 1rem; padding-top: 2rem; }
+.years span { position: absolute; top: 0; bottom: 0; padding-left: 0.4rem; border-left: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); }
+.chart svg { position: absolute; inset: 2rem 0 0; width: 100%; height: calc(100% - 2rem); }
+.chart path { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
+.chart ol { position: absolute; inset: 2rem 0 0; display: grid; grid-template-rows: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+.chart li { position: relative; }
+.bar { position: absolute; top: 50%; transform: translateY(-50%); padding: 0.5rem 0.9rem; background: var(--paper-deep); border-left: 0.35rem solid var(--rule); }
+.bar h2 { font-size: 1.45rem; }
+.bar h2 span { font: 1.1rem 'Source Serif 4', Georgia, serif; }
+.moment .bar { display: grid; grid-template-columns: auto auto; column-gap: 1.4rem; align-items: center; margin-left: 1.1rem; padding-block: 0.3rem; background: var(--paper); border: 0; }
+/* One year is a point on the scale, not a bar. */
+.moment .bar::before { content: ''; position: absolute; left: -1.1rem; top: 50%; width: 1.1rem; height: 1.1rem; background: var(--ink); transform: translate(-50%, -50%) rotate(45deg); }
+.moment .bar button { grid-column: 2; grid-row: 1 / 3; font-weight: 600; }
+.later { font-weight: 600; }
 
 .plain { max-width: 42rem; padding: 7rem 2rem 3rem; }
 .plain li { margin-top: 1.4rem; }

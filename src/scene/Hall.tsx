@@ -1,5 +1,8 @@
-import { useEffect, useMemo } from 'react';
+import { type ReactNode, useEffect, useMemo } from 'react';
 import { CanvasTexture, CylinderGeometry, DoubleSide, IcosahedronGeometry, RepeatWrapping, SRGBColorSpace } from 'three';
+import { useApp } from '../app/store.ts';
+import type { BuildingPart } from '../content/schema.ts';
+import { liftOf } from './buildView.ts';
 import { buildHall } from './hallGeometry.ts';
 import { Ink } from './Ink.tsx';
 import { AISLE_OUTER, BAY, HALL_LENGTH, TRANSEPT_OUTER, TRANSEPT_Z } from './layout.ts';
@@ -79,21 +82,40 @@ function Elm({ x, z, height, seed }: { x: number; z: number; height: number; see
   );
 }
 
+/** One of the four building parts, which can be lifted out or hidden. */
+function Part({ part, children }: { part: BuildingPart; children: ReactNode }) {
+  const lift = useApp((s) => liftOf(part, s.apart));
+  const hidden = useApp((s) => s.hiddenParts.includes(part));
+  return (
+    <group position-y={lift} visible={!hidden}>
+      {children}
+    </group>
+  );
+}
+
 export function Hall() {
   const parts = useMemo(buildHall, []);
   useEffect(() => () => Object.values(parts).forEach((g) => g.dispose()), [parts]);
   return (
     <>
-      <Ink geometry={parts.columns} color={THEME.column} angle={35} />
-      <Ink geometry={parts.capitals} color={THEME.capital} angle={35} />
-      <Ink geometry={parts.girders} color={THEME.iron} angle={35} />
-      <Ink geometry={parts.ribs} color={THEME.timber} angle={35} />
-      <mesh geometry={parts.glass}>
-        <meshBasicMaterial color={THEME.glass} transparent opacity={0.13} side={DoubleSide} depthWrite={false} />
-      </mesh>
-      <lineSegments geometry={parts.sash}>
-        <lineBasicMaterial color={THEME.sash} transparent opacity={0.38} />
-      </lineSegments>
+      <Part part="columns">
+        <Ink geometry={parts.columns} color={THEME.column} angle={35} />
+        <Ink geometry={parts.capitals} color={THEME.capital} angle={35} />
+      </Part>
+      <Part part="girders">
+        <Ink geometry={parts.girders} color={THEME.iron} angle={35} />
+      </Part>
+      <Part part="ribs">
+        <Ink geometry={parts.ribs} color={THEME.timber} angle={35} />
+      </Part>
+      <Part part="glass">
+        <mesh geometry={parts.glass}>
+          <meshBasicMaterial color={THEME.glass} transparent opacity={0.13} side={DoubleSide} depthWrite={false} />
+        </mesh>
+        <lineSegments geometry={parts.sash}>
+          <lineBasicMaterial color={THEME.sash} transparent opacity={0.38} />
+        </lineSegments>
+      </Part>
       <Floor />
       {/* The transept was built around elms already growing in Hyde Park. */}
       <Elm x={-15} z={TRANSEPT_Z - 7.6} height={14} seed={11} />

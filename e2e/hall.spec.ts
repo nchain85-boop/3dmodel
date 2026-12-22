@@ -3,7 +3,9 @@ import { STOP_IDS } from '../src/content/schema.ts';
 import { cameraAt, STOPS } from '../src/scene/stops.ts';
 
 const canvas = (page: Page) => page.locator('canvas');
-const buttons = (page: Page) => page.getByRole('navigation').getByRole('button');
+/** The toolbar buttons for the eight stops. The Timeline button comes before them. */
+const stopButton = (page: Page, index: number) => page.getByRole('navigation').getByRole('button').nth(index + 1);
+const HALL = './#/great-exhibition/student/overview';
 
 /** Waits for the camera to stop at the starting view of a stop. */
 async function arrivesAt(page: Page, index: number) {
@@ -29,21 +31,21 @@ test('visits all eight stops without errors or outside requests', async ({ page,
   page.on('request', (r) => {
     if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(baseURL!).origin) problems.push(`outside request: ${r.url()}`);
   });
-  await page.goto('./');
+  await page.goto(HALL);
   await arrivesAt(page, 0);
-  await expect(buttons(page)).toHaveCount(9);
+  await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(12);
   for (const [i, id] of STOP_IDS.entries()) {
-    await buttons(page).nth(i).click();
+    await stopButton(page, i).click();
     await arrivesAt(page, i);
-    await expect(buttons(page).nth(i)).toHaveAttribute('aria-current', 'location');
+    await expect(stopButton(page, i)).toHaveAttribute('aria-current', 'location');
     await page.screenshot({ path: `test-results/shots/${info.project.name}-${i}-${id}.png` });
   }
   expect(problems).toEqual([]);
 });
 
 test('reset returns to the starting view after orbit and zoom', async ({ page }) => {
-  await page.goto('./');
-  await buttons(page).nth(2).click();
+  await page.goto(HALL);
+  await stopButton(page, 2).click();
   await arrivesAt(page, 2);
   const before = await canvas(page).getAttribute('data-camera');
   await page.mouse.move(700, 300);
@@ -58,22 +60,22 @@ test('reset returns to the starting view after orbit and zoom', async ({ page })
 
 test('animated moves end at the newest stop when several are chosen quickly', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('./');
+  await page.goto(HALL);
   await arrivesAt(page, 0);
-  for (const i of [1, 4, 2, 6, 3]) await buttons(page).nth(i).click();
+  for (const i of [1, 4, 2, 6, 3]) await stopButton(page, i).click();
   await arrivesAt(page, 3);
 });
 
 test('works from the keyboard', async ({ page }) => {
-  await page.goto('./');
+  await page.goto(HALL);
   await arrivesAt(page, 0);
-  await buttons(page).nth(6).focus();
+  await stopButton(page, 6).focus();
   await page.keyboard.press('Enter');
   await arrivesAt(page, 6);
 });
 
 test('nothing in the interface overlaps or leaves the screen', async ({ page }) => {
-  await page.goto('./');
+  await page.goto(HALL);
   await arrivesAt(page, 0);
   const { width, height } = page.viewportSize()!;
   const boxes = await Promise.all(['header', '.help', '.caption', 'nav'].map((s) => page.locator(s).boundingBox()));
@@ -88,7 +90,7 @@ test('nothing in the interface overlaps or leaves the screen', async ({ page }) 
       expect(apart).toBe(true);
     }),
   );
-  const last = (await buttons(page).last().boundingBox())!;
+  const last = (await page.getByRole('navigation').getByRole('button').last().boundingBox())!;
   expect(last.x + last.width).toBeLessThanOrEqual(width);
 });
 
@@ -96,7 +98,7 @@ test('lists the exhibits when 3D is not available', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
-  await page.goto('./');
+  await page.goto(HALL);
   await expect(page.getByRole('listitem')).toHaveCount(6);
   await expect(page.getByRole('heading', { name: 'Crystal Fountain' })).toBeVisible();
 });

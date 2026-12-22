@@ -4,7 +4,10 @@ import '@fontsource/source-serif-4/latin-600.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App.tsx';
+import { startRouting } from './app/route.ts';
 import './app/styles.css';
+
+startRouting();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -72,6 +72,9 @@ export const reactionSchema = z.strictObject({
   translationOf: z.string().optional(),
 });
 
+export const BUILDING_PARTS = ['glass', 'ribs', 'girders', 'columns'] as const;
+export type BuildingPart = (typeof BUILDING_PARTS)[number];
+
 const factSchema = z.strictObject({ text: z.string().min(1), sourceIds: z.array(z.string()), status });
 
 export const exhibitTextSchema = z.strictObject({
@@ -93,6 +96,10 @@ export const exhibitTextSchema = z.strictObject({
   teacherScript: z.string().min(1).optional(),
 });
 
+export const timelineTextSchema = z.strictObject({ name: z.string().min(1), note: z.string().min(1) });
+export const partTextSchema = factSchema.extend({ name: z.string().min(1), material: z.string().min(1) });
+
+export type Fact = z.infer<typeof factSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type Exhibit = z.infer<typeof exhibitSchema>;
 export type ExhibitText = z.infer<typeof exhibitTextSchema>;

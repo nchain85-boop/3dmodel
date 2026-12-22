@@ -166,5 +166,77 @@
     "edition": "2006",
     "url": "https://www.academia.edu/91380774/The_Crystal_Palace_and_its_Place_in_Structural_History",
     "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "smg-steam-hammer",
+    "author": "Science Museum Group",
+    "title": "Nasmyth's Steam Hammer",
+    "edition": null,
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co46229/nasmyths-steam-hammer",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "smg-hammer-model",
+    "author": "Science Museum Group",
+    "title": "Model of James Nasmyth's direct-action steam hammer",
+    "edition": null,
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co46218/model-of-james-nasmyths-direct-action-steam-hammer",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "hansard-glass-1845",
+    "author": "UK Parliament, Hansard",
+    "title": "Financial Statement: The Budget, 14 February 1845, cols. 488-492",
+    "edition": null,
+    "url": "https://api.parliament.uk/historic-hansard/commons/1845/feb/14/financial-statement-the-budget",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "lfb-crystal-palace",
+    "author": "London Fire Brigade",
+    "title": "The Crystal Palace fire",
+    "edition": null,
+    "url": "https://www.london-fire.gov.uk/museum/london-fire-brigade-history-and-stories/fires-and-incidents-that-changed-history/the-crystal-palace-fire",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "vam-parian",
+    "author": "Victoria and Albert Museum",
+    "title": "Queen Victoria, Parian bust by Minton, 7889-1862",
+    "edition": null,
+    "url": "https://api.vam.ac.uk/v2/object/O77725",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "vam-electrotype",
+    "author": "Victoria and Albert Museum",
+    "title": "Drinking horn and lid, electrotype by Elkington, REPRO.1880-52",
+    "edition": null,
+    "url": "https://collections.vam.ac.uk/item/O375690/drinking-horn-and-elkington--co/",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "vam-building-museum",
+    "author": "Victoria and Albert Museum",
+    "title": "Building the Museum",
+    "edition": null,
+    "url": "https://www.vam.ac.uk/articles/building-the-museum",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "vam-great-exhibition",
+    "author": "Victoria and Albert Museum",
+    "title": "The Great Exhibition of 1851",
+    "edition": null,
+    "url": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851",
+    "dateChecked": "2026-12-22"
+  },
+  {
+    "id": "vam-st-george",
+    "author": "Victoria and Albert Museum",
+    "title": "St George Cabinet, 341:1 to 8-1906",
+    "edition": null,
+    "url": "https://collections.vam.ac.uk/item/O8144/st-george-cabinet-cabinet-webb-philip-speakman/",
+    "dateChecked": "2026-12-22"
   }
 ]

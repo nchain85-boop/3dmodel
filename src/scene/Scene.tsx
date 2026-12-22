@@ -1,11 +1,11 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
-import { useApp } from '../app/store.ts';
+import { isBuildView, useApp } from '../app/store.ts';
 import { ui } from '../content/content.ts';
 import { CameraRig } from './CameraRig.tsx';
 import { Exhibits } from './ExhibitModel.tsx';
 import { Hall } from './Hall.tsx';
-import { HotspotPlacer } from './HotspotPlacer.tsx';
+import { LabelPlacer } from './LabelPlacer.tsx';
 import { TRANSEPT_Z } from './layout.ts';
 import { cameraAt, FIELD_OF_VIEW, STOPS } from './stops.ts';
 import { THEME } from './theme.ts';
@@ -29,11 +29,12 @@ function FrameCounter() {
 
 function Sun() {
   const gl = useThree((s) => s.gl);
+  const { apart, hiddenParts } = useApp();
   useEffect(() => {
-    // Nothing in the hall moves, so its shadows are drawn once.
+    // Shadows are drawn again only when the building itself changes.
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = true;
-  }, [gl]);
+  }, [gl, apart, hiddenParts]);
   return (
     <directionalLight
       color="#fff4de"
@@ -54,6 +55,7 @@ function Sun() {
 
 export function Scene() {
   const stop = useApp((s) => s.stop);
+  const fromOutside = useApp(isBuildView);
   return (
     <Canvas
       shadows="percentage"
@@ -64,13 +66,13 @@ export function Scene() {
       role="img"
     >
       <color attach="background" args={[THEME.paper]} />
-      <fog attach="fog" args={[THEME.paper, 45, 120]} />
+      <fog attach="fog" args={fromOutside ? [THEME.paper, 160, 420] : [THEME.paper, 45, 120]} />
       <hemisphereLight args={['#fdf8ee', '#d8ccb0', 2.9]} />
       <Sun />
       <Hall />
       <Exhibits selected={stop} />
       <CameraRig />
-      <HotspotPlacer />
+      <LabelPlacer />
       {MEASURE && <FrameCounter />}
     </Canvas>
   );

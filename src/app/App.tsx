@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { exhibits, exhibitText, openableExhibit, stopLabel, ui } from '../content/content.ts';
-import { STOP_IDS } from '../content/schema.ts';
+import { exhibits, exhibitText, hasPanel, openableExhibit, stopLabel, ui } from '../content/content.ts';
+import { BuildPanel } from './BuildPanel.tsx';
 import { ExhibitPanel } from './ExhibitPanel.tsx';
 import { Hotspots } from './Hotspots.tsx';
+import { PartLabels } from './PartLabels.tsx';
 import { useApp } from './store.ts';
+import { Timeline } from './Timeline.tsx';
+import { Toolbar } from './Toolbar.tsx';
 
 const Scene = lazy(() => import('../scene/Scene.tsx').then((m) => ({ default: m.Scene })));
 
@@ -15,20 +18,33 @@ function hasWebGL() {
   }
 }
 
+function Header() {
+  return (
+    <header>
+      <h1>{ui.title}</h1>
+      <p>{ui.subtitle}</p>
+    </header>
+  );
+}
+
 function PlainList() {
   return (
-    <main className="plain">
-      <p>{ui.noWebgl}</p>
-      <ol>
-        {exhibits.map(({ id }) => (
-          <li key={id}>
-            <h2>{exhibitText[id].name}</h2>
-            <p>{exhibitText[id].maker}</p>
-            <p>{exhibitText[id].dateAndPlace}</p>
-          </li>
-        ))}
-      </ol>
-    </main>
+    <>
+      <Header />
+      <main className="plain">
+        <p>{ui.noWebgl}</p>
+        <ol>
+          {exhibits.map(({ id }) => (
+            <li key={id}>
+              <h2>{exhibitText[id].name}</h2>
+              <p>{exhibitText[id].maker}</p>
+              <p>{exhibitText[id].dateAndPlace}</p>
+              <p>{exhibitText[id].keyIdea}</p>
+            </li>
+          ))}
+        </ol>
+      </main>
+    </>
   );
 }
 
@@ -41,70 +57,50 @@ function Caption() {
       <h2>{name}</h2>
       <p>{detail}</p>
       {scale > 1 && <p className="note">{ui.shownLarger.replace('{scale}', String(scale))}</p>}
-      {openableExhibit(stop) && (
-        <button type="button" id="read-about" onClick={() => setPanel('summary')}>
-          {ui.readAbout}
+      {stop === 'overview' && <p className="note">{ui.simplified}</p>}
+      {hasPanel(stop) && (
+        <button type="button" id="open-panel" onClick={() => setPanel('summary')}>
+          {stop === 'overview' ? ui.build.open : ui.readAbout}
         </button>
       )}
-      {stop === 'overview' && <p className="note">{ui.simplified}</p>}
     </section>
   );
 }
 
-function Toolbar() {
-  const { stop, goTo, reset } = useApp();
-  return (
-    <nav aria-label={ui.stopListLabel}>
-      {STOP_IDS.map((id) => (
-        <button key={id} type="button" aria-current={stop === id ? 'location' : undefined} onClick={() => goTo(id)}>
-          {stopLabel(id).short}
-        </button>
-      ))}
-      <button type="button" className="reset" onClick={reset}>
-        {ui.resetView}
-      </button>
-    </nav>
-  );
-}
-
-export function App() {
+function HallScreen() {
   const [canDraw] = useState(hasWebGL);
-  const panel = useApp((s) => s.panel);
-  const stepBack = useApp((s) => s.stepBack);
+  const { stop, panel, stepBack } = useApp();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && stepBack();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [stepBack]);
-  const header = (
-    <header>
-      <h1>{ui.title}</h1>
-      <p>{ui.subtitle}</p>
-    </header>
-  );
-  if (!canDraw)
-    return (
-      <>
-        {header}
-        <PlainList />
-      </>
-    );
+
+  if (!canDraw) return <PlainList />;
+  const isOpen = panel !== 'closed';
+  const exhibit = openableExhibit(stop);
   return (
-    <div className={panel === 'closed' ? 'app' : 'app with-panel'}>
+    <div className={isOpen ? 'app with-panel' : 'app'}>
       <div className="stage">
         <Suspense fallback={<p className="loading">{ui.loading}</p>}>
           <Scene />
         </Suspense>
         <Hotspots />
+        <PartLabels />
       </div>
-      {header}
+      <Header />
       <p className="help">{ui.help}</p>
       <output id="fps" />
-      {panel !== 'closed' && <ExhibitPanel />}
+      {isOpen && (exhibit ? <ExhibitPanel exhibit={exhibit} /> : <BuildPanel />)}
       <div className="foot">
-        {panel === 'closed' && <Caption />}
+        {!isOpen && <Caption />}
         <Toolbar />
       </div>
     </div>
   );
+}
+
+export function App() {
+  const screen = useApp((s) => s.screen);
+  return screen === 'timeline' ? <Timeline /> : <HallScreen />;
 }

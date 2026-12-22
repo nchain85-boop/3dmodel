@@ -1,5 +1,6 @@
 import { useGLTF } from '@react-three/drei';
-import { Suspense } from 'react';
+import { useThree } from '@react-three/fiber';
+import { Suspense, useEffect } from 'react';
 import { exhibits } from '../content/content.ts';
 import type { Exhibit } from '../content/schema.ts';
 import { EXHIBIT_POSITIONS, REACTIONS_POSITION, type Vec3 } from './layout.ts';
@@ -9,7 +10,16 @@ import { Placeholder } from './placeholders.tsx';
 const facing = ([x]: Vec3) => (x === 0 ? 0 : x > 0 ? -Math.PI / 2 : Math.PI / 2);
 
 function GlbModel({ file, scale }: { file: string; scale: number }) {
-  const { scene } = useGLTF(`./models/${file}`);
+  // Plain GLB only: the compressed kind would fetch its decoder from another website.
+  const { scene } = useGLTF(`./models/${file}`, false);
+  const { gl, invalidate } = useThree();
+  useEffect(() => {
+    scene.traverse((part) => {
+      part.castShadow = part.receiveShadow = true;
+    });
+    gl.shadowMap.needsUpdate = true;
+    invalidate();
+  }, [scene, gl, invalidate]);
   return <primitive object={scene} scale={scale} />;
 }
 

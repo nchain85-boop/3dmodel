@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkContent, type ContentInput, type TextFiles } from '../src/content/check.ts';
 
@@ -13,11 +13,13 @@ export function readContent(root: string): ContentInput {
     for (const file of readdirSync(join(textRoot, language)))
       text[language][file.replace(/\.json$/, '')] = readJson(join(textRoot, language, file));
   }
+  const models = join(root, 'public/models');
   return {
     sources: data('sources'),
     exhibits: data('exhibits'),
     timeline: data('timeline'),
     reactions: data('reactions'),
+    models: existsSync(models) ? readdirSync(models) : [],
     text,
   };
 }

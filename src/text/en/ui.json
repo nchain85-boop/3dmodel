@@ -44,6 +44,7 @@
   "close": "Close",
   "size": "{width} cm wide, {height} cm high",
   "source": "Source",
+  "sources": "Sources",
   "status": {
     "verified": "Verified",
     "to-be-checked": "To be checked"
@@ -60,5 +61,65 @@
     "earlierLink": "What came before",
     "laterLink": "What came after",
     "discussionQuestion": "Discuss"
-  }
+  },
+  "courseTitle": "From the Victorian Era to Art Nouveau",
+  "coursePurpose": "Step inside the Great Exhibition of 1851, and see why its objects started an argument about design.",
+  "enterHall": "Enter the hall",
+  "comingLater": "Coming later",
+  "workingDates": "Movements have no fixed start or end. The dates for Arts and Crafts and Art Nouveau are working dates, still to be checked.",
+  "timeline": "Timeline",
+  "timelineLabel": "Timeline from 1837 to 1914",
+  "labels": "Labels",
+  "fullScreen": "Full screen",
+  "build": {
+    "open": "See how it was built",
+    "title": "How it was built",
+    "keyIdea": "Standard parts, made in factories and put together on site, produced a new kind of architecture.",
+    "slider": "Pull the hall apart",
+    "whole": "Whole",
+    "apart": "Apart",
+    "show": "Show the parts",
+    "parts": {
+      "glass": {
+        "name": "Glass",
+        "material": "Glass in timber bars",
+        "text": "Chance Brothers supplied 293,655 panes. A London carpenter made the bars that held them.",
+        "sourceIds": [
+          "vam-great-exhibition",
+          "berlyn-fowler"
+        ],
+        "status": "verified"
+      },
+      "ribs": {
+        "name": "Transept ribs",
+        "material": "Timber with wrought iron",
+        "text": "Three layers of planks bolted together, with strips of wrought iron. The ribs were assembled on the ground in pairs, then lifted.",
+        "sourceIds": [
+          "structural-history",
+          "berlyn-fowler"
+        ],
+        "status": "verified"
+      },
+      "girders": {
+        "name": "Girders",
+        "material": "Cast and wrought iron",
+        "text": "The 24-foot girders were single castings. Longer ones combined cast iron and wrought iron.",
+        "sourceIds": [
+          "structural-history"
+        ],
+        "status": "verified"
+      },
+      "columns": {
+        "name": "Columns",
+        "material": "Cast iron",
+        "text": "The contractors planned for about 3,300. The columns were hollow and also carried rainwater away from the roof.",
+        "sourceIds": [
+          "berlyn-fowler",
+          "structural-history"
+        ],
+        "status": "verified"
+      }
+    }
+  },
+  "heightOnly": "{height} cm high"
 }

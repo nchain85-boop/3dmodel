@@ -2,11 +2,13 @@ import { CameraControls, CameraControlsImpl } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import { Vector3 } from 'three';
-import { useApp } from '../app/store.ts';
+import { isBuildView, useApp } from '../app/store.ts';
+import { BUILD_VIEW, buildDistance, buildOffset, buildTarget } from './buildView.ts';
 import type { Vec3 } from './layout.ts';
 import { cameraAt, lerp, pathPoint, STOPS, type Stop } from './stops.ts';
 
 const MOVE_SECONDS = 1.5;
+const NO_OFFSET: Vec3 = [0, 0, 0];
 const { ACTION } = CameraControlsImpl;
 
 interface Move {
@@ -33,11 +35,21 @@ function setLimits(controls: CameraControls, stop: Stop | null) {
 export function CameraRig() {
   const controls = useRef<CameraControls>(null);
   const move = useRef<Move | null>(null);
-  const arrived = useRef(false);
+  const cutNext = useRef(true);
   const invalidate = useThree((s) => s.invalidate);
   const canvas = useThree((s) => s.gl.domElement);
   const stopId = useApp((s) => s.stop);
   const resetCount = useApp((s) => s.resetCount);
+  const fromOutside = useApp(isBuildView);
+  const apart = useApp((s) => s.apart);
+
+  // A move between inside and outside would pass through the glass, so the camera cuts instead.
+  useEffect(() => {
+    cutNext.current = true;
+    return () => {
+      cutNext.current = true;
+    };
+  }, [fromOutside]);
 
   useEffect(() => {
     const c = controls.current!;
@@ -48,20 +60,31 @@ export function CameraRig() {
 
   useEffect(() => {
     const c = controls.current!;
-    const stop = STOPS[stopId];
+    const stop = fromOutside ? BUILD_VIEW : STOPS[stopId];
     // A new choice replaces any move still under way, starting from wherever the camera is now.
     move.current = {
       stop,
       from: c.getPosition(new Vector3(), false).toArray(),
       fromTarget: c.getTarget(new Vector3(), false).toArray(),
       to: cameraAt(stop),
-      progress: arrived.current && !wantsLessMotion() ? 0 : 1,
+      progress: cutNext.current || wantsLessMotion() ? 1 : 0,
     };
     c.enabled = false;
+    void c.setFocalOffset(...(fromOutside ? buildOffset(0) : NO_OFFSET), false);
     setLimits(c, null);
     canvas.dataset.moving = 'true';
     invalidate();
-  }, [stopId, resetCount, invalidate, canvas]);
+  }, [stopId, resetCount, fromOutside, invalidate, canvas]);
+
+  // Step back as the hall comes apart, and keep the angle the user has chosen.
+  useEffect(() => {
+    if (!fromOutside || move.current) return;
+    const c = controls.current!;
+    void c.moveTo(...buildTarget(apart), false);
+    void c.dollyTo(buildDistance(apart), false);
+    void c.setFocalOffset(...buildOffset(apart), false);
+    invalidate();
+  }, [apart, fromOutside, invalidate]);
 
   useFrame((_, delta) => {
     const c = controls.current;
@@ -75,7 +98,7 @@ export function CameraRig() {
         setLimits(c, m.stop);
         c.enabled = true;
         move.current = null;
-        arrived.current = true;
+        cutNext.current = false;
         canvas.dataset.moving = 'false';
       }
       invalidate();

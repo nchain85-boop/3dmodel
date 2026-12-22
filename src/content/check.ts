@@ -1,11 +1,15 @@
 import { z } from 'zod';
 import {
+  BUILDING_PARTS,
   EXHIBIT_IDS,
   exhibitSchema,
   exhibitTextSchema,
+  type Fact,
+  partTextSchema,
   reactionSchema,
   sourceSchema,
   timelineSchema,
+  timelineTextSchema,
 } from './schema.ts';
 
 export type Json = unknown;
@@ -16,6 +20,8 @@ export interface ContentInput {
   exhibits: Json;
   timeline: Json;
   reactions: Json;
+  /** File names in public/models. */
+  models: string[];
   /** Language code, then file name without ".json". English is the reference. */
   text: Record<string, TextFiles>;
 }
@@ -62,7 +68,19 @@ export function checkContent(input: ContentInput): string[] {
   const enExhibits = (en.exhibits ?? {}) as Record<string, Json>;
   const enReactions = (en.reactions ?? {}) as Record<string, Json>;
   const enTimeline = (en.timeline ?? {}) as Record<string, Json>;
-  const notes = ((en.ui ?? {}) as { checkNotes?: Record<string, string> }).checkNotes ?? {};
+  const ui = (en.ui ?? {}) as { checkNotes?: Record<string, string>; build?: { parts?: Record<string, Json> } };
+  const notes = ui.checkNotes ?? {};
+
+  const checkFact = (where: string, fact: Fact) => {
+    needSources(where, fact.sourceIds);
+    if (fact.status === 'verified' && fact.sourceIds.length === 0) problems.push(`${where}: verified without a source`);
+  };
+  for (const part of BUILDING_PARTS) {
+    const where = `text/en/ui.json: build.parts.${part}`;
+    const text = partTextSchema.safeParse(ui.build?.parts?.[part]);
+    if (text.success) checkFact(where, text.data);
+    else for (const i of text.error.issues) problems.push(`${where}.${i.path.join('.')}: ${i.message}`);
+  }
 
   for (const id of EXHIBIT_IDS)
     if (!exhibits.some((e) => e.id === id)) problems.push(`data/exhibits.json: ${id} is missing`);
@@ -71,6 +89,8 @@ export function checkContent(input: ContentInput): string[] {
 
   for (const e of exhibits) {
     needSources(`data/exhibits.json: ${e.id}`, e.sourceIds);
+    if (e.model.kind === 'glb' && !input.models.includes(e.model.file))
+      problems.push(`data/exhibits.json: ${e.id}: ${e.model.file} is not in public/models`);
     const text = exhibitTextSchema.safeParse(enExhibits[e.id]);
     if (!text.success) {
       for (const i of text.error.issues)
@@ -81,16 +101,15 @@ export function checkContent(input: ContentInput): string[] {
       problems.push(`text/en/exhibits.json: ${e.id}: expanded text also needs keywords and a key idea`);
     for (const [key, fact] of Object.entries(text.data.expanded ?? {})) {
       if (typeof fact === 'string') continue;
-      const where = `text/en/exhibits.json: ${e.id}.expanded.${key}`;
-      needSources(where, fact.sourceIds);
-      if (fact.status === 'verified' && fact.sourceIds.length === 0) problems.push(`${where}: verified without a source`);
+      checkFact(`text/en/exhibits.json: ${e.id}.expanded.${key}`, fact);
     }
   }
 
   const ids = new Set(timeline.map((t) => t.id));
   for (const t of timeline) {
     if (t.end < t.start) problems.push(`data/timeline.json: ${t.id}: ends before it starts`);
-    if (!enTimeline[t.id]) problems.push(`text/en/timeline.json: ${t.id} is missing`);
+    if (!timelineTextSchema.safeParse(enTimeline[t.id]).success)
+      problems.push(`text/en/timeline.json: ${t.id} needs a name and a note`);
     for (const i of t.influences) if (!ids.has(i)) problems.push(`data/timeline.json: ${t.id}: unknown influence "${i}"`);
   }
 

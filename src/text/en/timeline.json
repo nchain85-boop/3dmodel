@@ -1,6 +1,18 @@
 {
-  "victorian-era": "Victorian Era",
-  "great-exhibition": "The Great Exhibition",
-  "arts-and-crafts": "Arts and Crafts",
-  "art-nouveau": "Art Nouveau"
+  "victorian-era": {
+    "name": "Victorian Era",
+    "note": "The reign of Queen Victoria"
+  },
+  "great-exhibition": {
+    "name": "The Great Exhibition",
+    "note": "Criticism of its ornament feeds design reform"
+  },
+  "arts-and-crafts": {
+    "name": "Arts and Crafts",
+    "note": "Ruskin and Morris influence Henry van de Velde"
+  },
+  "art-nouveau": {
+    "name": "Art Nouveau",
+    "note": "Draws on Arts and Crafts and the Aesthetic movement"
+  }
 }

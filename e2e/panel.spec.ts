@@ -35,14 +35,14 @@ async function expectClear(page: Page, covers: Locator[]) {
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
+  await page.goto('./#/great-exhibition/student/overview');
   await settled(page);
 });
 
 test('nothing covers the tablecloth before or after it is opened', async ({ page }, info) => {
   await page.getByRole('navigation').getByRole('button', { name: '2 Textiles' }).click();
   await settled(page);
-  await expectClear(page, [page.locator('header'), page.locator('.help'), page.locator('.caption'), page.locator('nav'), page.locator('.hotspot')]);
+  await expectClear(page, [page.locator('header'), page.locator('.help'), page.locator('.caption'), page.locator('nav'), page.locator('.hotspot[data-exhibit=walmsley-tablecloth]')]);
   await page.screenshot({ path: `test-results/panel/${info.project.name}-closed.png` });
 
   await page.getByRole('button', { name: 'Read about this exhibit' }).click();
@@ -64,17 +64,17 @@ test('every statement in the expanded view shows a status and a source link', as
   await expect(page.locator('.evidence')).toHaveCount(5);
   for (const line of await page.locator('.evidence').all()) {
     await expect(line).toContainText(/Verified|To be checked/);
-    await expect(line.getByRole('link')).toHaveAttribute('href', /^https:/);
+    await expect(line.getByRole('link').first()).toHaveAttribute('href', /^https:/);
   }
 });
 
 test('the label in the hall opens the exhibit from another stop', async ({ page }) => {
-  await page.getByRole('button', { name: '3 Glass' }).click();
+  await page.getByRole('navigation').getByRole('button', { name: '3 Glass' }).click();
   await settled(page);
-  await page.locator('.hotspot').click();
+  await page.locator('.hotspot[data-exhibit=walmsley-tablecloth]').click();
   await expect(panel(page).getByRole('heading', { level: 2 })).toHaveText(/tablecloth/i);
   await settled(page);
-  await expect(page.locator('.hotspot')).toHaveCount(0);
+  await expect(page.locator('.hotspot[data-exhibit=walmsley-tablecloth]')).toHaveCount(0);
 });
 
 test('opens and closes from the keyboard', async ({ page }) => {
