@@ -3,7 +3,7 @@ import { hasPanel } from '../content/content.ts';
 import { type BuildingPart, STOP_IDS, type StopId } from '../content/schema.ts';
 
 export type Mode = 'student' | 'teacher';
-export type Screen = 'timeline' | 'hall';
+export type Screen = 'timeline' | 'sources' | 'hall';
 export type Panel = 'closed' | 'summary' | 'expanded';
 
 /** The part of the state that an address describes. */
@@ -25,6 +25,7 @@ interface AppState extends Place {
   /** Goes up each time the user asks for the starting view again. */
   resetCount: number;
   showTimeline: () => void;
+  showSources: () => void;
   /** Starts at the overview. */
   enter: (mode: Mode) => void;
   /** Changes mode without leaving the stop or closing its panel. */
@@ -58,6 +59,7 @@ export const useApp = create<AppState>()((set, get) => ({
   ...WHOLE,
   resetCount: 0,
   showTimeline: () => set({ screen: 'timeline', stop: 'overview', panel: 'closed', ...WHOLE }),
+  showSources: () => set({ screen: 'sources', stop: 'overview', panel: 'closed', ...WHOLE }),
   enter: (mode) => set({ ...modeStart(mode), screen: 'hall', stop: 'overview', panel: 'closed', ...WHOLE }),
   setMode: (mode) => set(modeStart(mode)),
   step: (by) => {

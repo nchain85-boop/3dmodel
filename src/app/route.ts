@@ -6,12 +6,14 @@ const ADDRESS = /^#\/great-exhibition\/(student|teacher)\/([^/]+)(?:\/(\w+))?$/;
 const PANEL_WORDS: Record<Panel, string> = { closed: '', summary: '/read', expanded: '/more' };
 
 export function toHash({ screen, mode, stop, panel }: Place): string {
-  return screen === 'timeline' ? '#/' : `#/great-exhibition/${mode}/${stop}${PANEL_WORDS[panel]}`;
+  if (screen !== 'hall') return screen === 'sources' ? '#/sources' : '#/';
+  return `#/great-exhibition/${mode}/${stop}${PANEL_WORDS[panel]}`;
 }
 
 /** Anything that is not a known address leads to the timeline. */
 export function fromHash(hash: string): Place {
   const timeline: Place = { screen: 'timeline', mode: 'student', stop: 'overview', panel: 'closed' };
+  if (hash === '#/sources') return { ...timeline, screen: 'sources' };
   const [, mode, id, word] = ADDRESS.exec(hash) ?? [];
   const stop = STOP_IDS.find((s) => s === id) as StopId | undefined;
   if (!stop) return timeline;

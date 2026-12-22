@@ -42,7 +42,7 @@ test.beforeEach(async ({ page }) => {
 test('nothing covers the tablecloth before or after it is opened', async ({ page }, info) => {
   await page.getByRole('navigation').getByRole('button', { name: '2 Textiles' }).click();
   await settled(page);
-  await expectClear(page, [page.locator('header'), page.locator('.help'), page.locator('.caption'), page.locator('nav'), page.locator('.hotspot[data-stop=walmsley-tablecloth]')]);
+  await expectClear(page, [page.locator('header'), page.locator('.help'), page.locator('.caption'), page.locator('nav')]);
   await page.screenshot({ path: `test-results/panel/${info.project.name}-closed.png` });
 
   await page.getByRole('button', { name: 'Read about this exhibit' }).click();

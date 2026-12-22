@@ -161,5 +161,11 @@
       "translation": "Translation",
       "modern-teaching-summary": "Modern teaching summary"
     }
+  },
+  "sourcesPage": {
+    "title": "Sources and credits",
+    "credits": "All models are simple original shapes made for this course. They are not scans or exact copies of the objects. The site uses no museum photographs.",
+    "checked": "Checked {date}.",
+    "usedIn": "Used in:"
   }
 }

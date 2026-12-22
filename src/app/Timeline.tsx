@@ -61,6 +61,7 @@ function Bar({ entry }: { entry: TimelineEntry }) {
 }
 
 export function Timeline() {
+  const showSources = useApp((s) => s.showSources);
   return (
     <main className="timeline">
       <h1>{ui.courseTitle}</h1>
@@ -80,7 +81,12 @@ export function Timeline() {
           ))}
         </ol>
       </div>
-      <p className="working">{ui.workingDates}</p>
+      <div className="below">
+        <p>{ui.workingDates}</p>
+        <button type="button" className="quiet" onClick={showSources}>
+          {ui.sourcesPage.title}
+        </button>
+      </div>
     </main>
   );
 }

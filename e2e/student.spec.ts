@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { EXHIBIT_IDS } from '../src/content/schema.ts';
+import sources from '../src/data/sources.json' with { type: 'json' };
 
 const HALL = '#/great-exhibition/student/';
 const canvas = (page: Page) => page.locator('canvas');
@@ -112,4 +113,26 @@ test('full screen turns on and off', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-pressed', 'true');
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('the sources page lists every source and what is still to be checked', async ({ page }, info) => {
+  await page.goto('./');
+  await expect(page.getByRole('button', { name: 'Sources and credits' })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'Sources and credits' }).click();
+  await expect(page.getByRole('link')).toHaveCount(sources.length);
+  await expect(page.getByText('William Morris, 1880')).toBeVisible();
+  // A source that nothing uses should be removed from the list.
+  expect(await page.locator('li:has(a):not(:has-text("Used in:"))').allInnerTexts()).toEqual([]);
+  await page.screenshot({ path: `test-results/student/${info.project.name}-sources.png` });
+  await page.getByRole('button', { name: 'Timeline' }).click();
+  await expect(page.getByRole('button', { name: 'Enter the hall' })).toBeVisible();
+});
+
+test('the first visit to the hall loads less than 5 MB', async ({ page }) => {
+  let bytes = 0;
+  page.on('response', (r) => void r.body().then((b) => (bytes += b.length), () => undefined));
+  await page.goto(`./${HALL}overview`);
+  await settled(page);
+  expect(bytes).toBeGreaterThan(500_000);
+  expect(bytes).toBeLessThan(5_000_000);
 });

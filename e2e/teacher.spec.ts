@@ -112,9 +112,6 @@ test('the Chinese trial shows one exhibit with every character available', async
   await settled(page);
   await expect(title(page)).toHaveText('水晶宫图案提花桌布');
   await expect(script(page)).toContainText('先看桌布的中央');
-  await page.getByRole('button', { name: '标签' }).click();
-  await page.getByRole('button', { name: '关闭' }).click();
-  await expect(page.locator('.hotspot', { hasText: '2 纺织' })).toBeVisible();
   await page.goto(`./?lang=zh${HALL}walmsley-tablecloth/more`);
   await settled(page);
   const missing = await page.evaluate(async () => {

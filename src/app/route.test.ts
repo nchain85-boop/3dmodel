@@ -13,6 +13,10 @@ it('opens an exhibit panel from its address', () => {
   expect(fromHash(`${start}/more`)).toMatchObject({ stop: 'pugin-armoire', panel: 'expanded' });
 });
 
+it('has an address for the sources', () => {
+  expect(toHash(fromHash('#/sources'))).toBe('#/sources');
+});
+
 it('opens only panels that exist', () => {
   expect(fromHash('#/great-exhibition/student/overview/read').panel).toBe('summary');
   expect(fromHash('#/great-exhibition/student/overview/more').panel).toBe('closed');

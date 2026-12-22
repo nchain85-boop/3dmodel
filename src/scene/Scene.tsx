@@ -7,6 +7,7 @@ import { Exhibits } from './ExhibitModel.tsx';
 import { Hall } from './Hall.tsx';
 import { LabelPlacer } from './LabelPlacer.tsx';
 import { TRANSEPT_Z } from './layout.ts';
+import { Signs } from './Signs.tsx';
 import { cameraAt, FIELD_OF_VIEW, STOPS } from './stops.ts';
 import { THEME } from './theme.ts';
 
@@ -71,6 +72,7 @@ export function Scene() {
       <Sun />
       <Hall />
       <Exhibits selected={stop} />
+      <Signs />
       <CameraRig />
       <LabelPlacer />
       {MEASURE && <FrameCounter />}

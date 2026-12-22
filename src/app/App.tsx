@@ -5,6 +5,7 @@ import { ExhibitPanel } from './ExhibitPanel.tsx';
 import { Hotspots } from './Hotspots.tsx';
 import { ReactionsPanel } from './ReactionsPanel.tsx';
 import { PartLabels } from './PartLabels.tsx';
+import { SourcesPage } from './SourcesPage.tsx';
 import { useApp } from './store.ts';
 import { TeacherBar } from './TeacherBar.tsx';
 import { Timeline } from './Timeline.tsx';
@@ -138,5 +139,6 @@ function HallScreen() {
 
 export function App() {
   const screen = useApp((s) => s.screen);
+  if (screen === 'sources') return <SourcesPage />;
   return screen === 'timeline' ? <Timeline /> : <HallScreen />;
 }

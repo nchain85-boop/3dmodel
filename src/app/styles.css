@@ -91,8 +91,8 @@ nav .reset:hover { background: var(--ink-soft); }
 .sections, .themes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
 .sections button { flex: 1; }
 .sections button, .themes button { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
-.themes { display: grid; grid-template-columns: 1fr 1fr; }
-.themes button { min-height: 2.2rem; padding: 0.2rem 0.4rem; }
+.themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.themes button { min-height: 2.2rem; padding: 0.2rem 0.3rem; white-space: normal; line-height: 1.15; }
 .sections button:hover, .themes button:hover { background: var(--paper-deep); }
 .sections button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .sections button[aria-pressed='true']:focus-visible { outline-color: var(--paper); }
@@ -120,10 +120,10 @@ legend { padding: 0; font-weight: 600; }
 .part label { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; cursor: pointer; }
 .part input { width: 1.3rem; height: 1.3rem; }
 
-.timeline { display: flex; flex-direction: column; min-height: 100%; padding: 2rem 2.5rem 1.4rem; }
+.timeline { display: flex; flex-direction: column; min-height: 100%; padding: 1.4rem 2.5rem 1rem; }
 .timeline h1 { font-size: 2.6rem; }
 .purpose { max-width: 44rem; margin-top: 0.4rem; font-size: 1.2rem; }
-.chart { position: relative; flex: 1; min-height: 30rem; margin: 1.6rem 0 1rem; padding-top: 2rem; }
+.chart { position: relative; flex: 1; min-height: 28.5rem; margin: 1.2rem 0 0.8rem; padding-top: 2rem; }
 .years span { position: absolute; top: 0; bottom: 0; padding-left: 0.4rem; border-left: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); }
 .chart svg { position: absolute; inset: 2rem 0 0; width: 100%; height: calc(100% - 2rem); }
 .chart path { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
@@ -138,5 +138,11 @@ legend { padding: 0; font-weight: 600; }
 .ways-in { grid-column: 2; grid-row: 1 / 3; display: flex; gap: 0.7rem; }
 .later { font-weight: 600; }
 
+.below { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.sources h1 { margin: 1.2rem 0 0.4rem; }
+.sources h2 { margin-top: 1.6rem; }
 .plain { max-width: 42rem; padding: 7rem 2rem 3rem; }
+.sources { padding-top: 2rem; }
 .plain li { margin-top: 1.4rem; }
+.sources li { margin-top: 0.5rem; }
+.sources a { color: inherit; }

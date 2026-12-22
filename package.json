@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "check:content": "node scripts/check-content.ts",
+    "review-copy": "node scripts/review-copy.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
