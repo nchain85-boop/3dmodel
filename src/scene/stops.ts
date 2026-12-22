@@ -66,7 +66,7 @@ export const STOPS: Record<StopId, Stop> = {
     distanceMin: 11,
     distanceMax: 23,
   },
-  'minton-centrepiece': aisleStop(at('minton-centrepiece'), 1.7, 1.3, 5),
+  'minton-centrepiece': { ...aisleStop(at('minton-centrepiece'), 1.62, 0.85, 2.3), polar: rad(76), distanceMin: 1.15 },
   'gueyton-casket': { ...aisleStop(at('gueyton-casket'), 1.45, 0.8, 2.4), polar: rad(74), distanceMin: 1.15 },
   // Close enough to read the carving.
   'pugin-armoire': { ...aisleStop(at('pugin-armoire'), 1.6, 2.2, 6.1), distanceMin: 1.7 },

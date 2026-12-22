@@ -48,6 +48,8 @@ function Finished({ file }: { file: string }) {
       if (!(part instanceof Mesh) || !(part.material instanceof MeshStandardMaterial)) return;
       const { material } = part;
       material.envMap = reflections;
+      // China and wood need only a gleam. Metal is nothing but its reflections.
+      material.envMapIntensity = material.metalness > 0.5 && !material.metalnessMap ? 1 : 0.45;
       for (const picture of [material.map, material.normalMap]) if (picture) picture.anisotropy = 8;
       material.needsUpdate = true;
       part.castShadow = !material.transparent;

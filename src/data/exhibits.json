@@ -102,7 +102,8 @@
     "displayScale": 2,
     "model": {
       "kind": "placeholder",
-      "shape": "centrepiece"
+      "shape": "centrepiece",
+      "carved": "centrepiece"
     },
     "sourceIds": [
       "vam-454-1854"
@@ -110,11 +111,11 @@
     "details": [
       {
         "id": "bowl",
-        "at": [0.13, 0.62, 0.15]
+        "at": [0.05, 0.545, 0.05]
       },
       {
         "id": "figures",
-        "at": [-0.05, 0.27, 0.07]
+        "at": [-0.02, 0.2, 0.09]
       }
     ]
   },

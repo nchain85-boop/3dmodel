@@ -124,3 +124,70 @@ def sheet(strips, size, bevel, depth, low, high, grain=0.04, seed=1851):
     return Image.fromarray(np.uint8(np.clip(colour, 0, 1) * 255)), Image.fromarray(np.uint8((normal * 0.5 + 0.5) * 255))
 
 
+
+
+class Painting(Strip):
+    """A coloured picture on china or cloth. Gilding is kept apart, because it shines like metal."""
+
+    def __init__(self, width, height, density, ground):
+        super().__init__(width, height, density)
+        big = [2 * s for s in self.size]
+        self.colour = Image.new("RGB", big, ground)
+        self.gilt = Image.new("L", big, 0)
+        self.pens = ImageDraw.Draw(self.colour), ImageDraw.Draw(self.gilt)
+
+    def area(self, points, colour, gilt=False):
+        p = self.at(points)
+        self.pens[0].polygon(p, fill=colour)
+        self.pens[1].polygon(p, fill=255 if gilt else 0)
+
+    def stroke(self, points, width, colour, gilt=False, taper=False):
+        q = np.asarray(points, float)[:, :2]
+        along = np.gradient(q, axis=0)
+        side = np.stack([-along[:, 1], along[:, 0]], 1) / (np.linalg.norm(along, axis=1, keepdims=True) + 1e-9) * width / 2
+        if taper:
+            side = side * np.linspace(1, 0.1, len(q))[:, None]
+        for i in range(0, len(q) - 1, 12):
+            j = min(i + 13, len(q))
+            self.area(np.concatenate([(q + side)[i:j], (q - side)[i:j][::-1]]), colour, gilt)
+
+    def spot(self, x, y, r, colour, gilt=False, squash=1.0, turn=0.0):
+        a = np.linspace(0, 2 * np.pi, 28)
+        px, py = r * np.cos(a), r * squash * np.sin(a)
+        c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
+        self.area(np.stack([x + px * c - py * s, y + px * s + py * c], 1), colour, gilt)
+
+    def petal(self, x, y, length, angle, width, colour, gilt=False):
+        t = np.linspace(0, 1, 16)
+        half = np.sin(np.pi * t**0.75) * width / 2
+        c, s = np.cos(np.radians(angle)), np.sin(np.radians(angle))
+        p = np.concatenate([np.stack([t * length, half], 1), np.stack([t * length, -half], 1)[::-1]])
+        self.area(np.stack([x + p[:, 0] * c - p[:, 1] * s, y + p[:, 0] * s + p[:, 1] * c], 1), colour, gilt)
+
+    def rose(self, x, y, r, dark, mid, light, rng):
+        self.spot(x, y, r, dark)
+        for ring, count, tone in ((0.72, 7, mid), (0.45, 5, light), (0.2, 3, mid)):
+            for i in range(count):
+                q = 2 * np.pi * i / count + rng.random()
+                self.spot(x + r * ring * np.cos(q), y + r * ring * np.sin(q), r * (0.42 if ring > 0.3 else 0.24), tone, squash=0.75, turn=np.degrees(q) + 90)
+                self.stroke(np.stack([x + r * ring * 1.2 * np.cos(q + np.linspace(-0.4, 0.4, 6)), y + r * ring * 1.2 * np.sin(q + np.linspace(-0.4, 0.4, 6))], 1), r * 0.08, dark)
+        self.spot(x, y, r * 0.16, dark)
+
+
+def painted_sheet(pictures, size, rough=0.12, gilt_rough=0.28):
+    """Packs paintings into one square sheet. Gives the colour, and the roughness (green) and metal (blue) picture."""
+    colour, gilt = Image.new("RGB", (size, size), (255, 255, 255)), Image.new("L", (size, size), 0)
+    x = y = row = 0
+    for s in sorted(pictures, key=lambda s: -s.size[1]):
+        w, h = s.size
+        if x + w > size:
+            x, y, row = 0, y + row + 6, 0
+        if w > size or y + h > size:
+            raise ValueError(f"The sheet is full: {w} by {h} at {x}, {y}")
+        colour.paste(s.colour.resize(s.size, Image.BOX), (x, y))
+        gilt.paste(s.gilt.resize(s.size, Image.BOX), (x, y))
+        s.place = x, y, size
+        x, row = x + w + 6, max(row, h)
+    g = np.asarray(gilt, np.float32) / 255
+    surface = np.stack([np.zeros_like(g), rough + (gilt_rough - rough) * g, g], 2)
+    return colour, Image.fromarray(np.uint8(surface * 255))

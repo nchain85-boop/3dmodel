@@ -29,6 +29,10 @@ class Shape:
                 p = p @ rotation(axis, angle).T
         return Shape(p, self.faces, self.uv)
 
+    def flip(self):
+        """Turns the faces to the other side."""
+        return Shape(self.points, self.faces[:, ::-1], self.uv[:, ::-1])
+
     def bend(self, change):
         return Shape(change(self.points.copy()), self.faces, self.uv)
 

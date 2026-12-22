@@ -39,7 +39,7 @@ def triangles(o):
     return sum(len(p.vertices) - 2 for p in o.data.polygons)
 
 
-def material(name, color, metal=0.0, rough=0.5, picture=None, relief=None, alpha=1.0, folder=None):
+def material(name, color, metal=0.0, rough=0.5, picture=None, relief=None, alpha=1.0, folder=None, surface=None):
     """Plain glTF settings only, so that the page shows what is set here. The colour is linear."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -62,7 +62,20 @@ def material(name, color, metal=0.0, rough=0.5, picture=None, relief=None, alpha
             links.new(node.outputs["Color"], bump.inputs["Color"])
             links.new(bump.outputs["Normal"], main.inputs[socket])
         else:
-            links.new(node.outputs["Color"], main.inputs[socket])
+            tint = nodes.new("ShaderNodeMix")
+            tint.data_type, tint.blend_type, tint.inputs[0].default_value = "RGBA", "MULTIPLY", 1
+            tint.inputs[7].default_value = (*color, 1)
+            links.new(node.outputs["Color"], tint.inputs[6])
+            links.new(tint.outputs[2], main.inputs[socket])
+    if surface is not None:  # one picture for roughness (green) and metal (blue)
+        path = f"{folder}/{name}-surface.png"
+        surface.save(path)
+        node, split = nodes.new("ShaderNodeTexImage"), nodes.new("ShaderNodeSeparateColor")
+        node.image = bpy.data.images.load(path)
+        node.image.colorspace_settings.name = "Non-Color"
+        links.new(node.outputs["Color"], split.inputs[0])
+        links.new(split.outputs["Green"], main.inputs["Roughness"])
+        links.new(split.outputs["Blue"], main.inputs["Metallic"])
     return m
 
 
@@ -152,9 +165,9 @@ def export_far(objects, path, budget=7000):
         old = o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs
         color = tuple(old["Base Color"].default_value)[:3]
         if old["Base Color"].links:
-            image = old["Base Color"].links[0].from_node.image
-            color = np.array(image.pixels[:], np.float32).reshape(-1, 4)[:, :3].mean(0) ** 2.2
-        c.data.materials[0] = material(o.name + "-far", color, old["Metallic"].default_value, old["Roughness"].default_value, alpha=old["Alpha"].default_value)
+            image = next(n.image for n in o.data.materials[0].node_tree.nodes if n.type == "TEX_IMAGE" and n.image.colorspace_settings.name != "Non-Color")
+            color = np.array(image.pixels[:], np.float32).reshape(-1, 4)[:, :3].mean(0) ** 2.2 * color
+        c.data.materials[0] = material(o.name + "-far", color, 0 if old["Metallic"].links else old["Metallic"].default_value, old["Roughness"].default_value, alpha=old["Alpha"].default_value)
         while c.data.uv_layers:
             c.data.uv_layers.remove(c.data.uv_layers[0])
         share = max(120, budget * triangles(o) / total)

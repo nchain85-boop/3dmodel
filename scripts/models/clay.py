@@ -119,8 +119,8 @@ class Clay:
             self.cord([at(s * 0.1, 0.17, 0.79), at(s * 0.3, 0.24, 0.74), at(s * 0.5, 0.12, 0.56)], [0.06 * r, 0.06 * r, 0.04 * r], k, 6)
             self.blob(at(s * 0.36, -0.36, 0.52), r * (0.27 if child else 0.2), f, 2.5 * k)  # cheek
             self.blob(at(s * 0.7, -0.05, -0.02), r * np.array([0.09, 0.22, 0.15]), f, k)  # ear
-        self.limb(at(0, 0.12, 0.76), at(0, -0.24, 0.96 if not child else 0.9), 0.055 * r, 0.09 * r, 1.3 * k)  # nose
-        self.blob(at(0, -0.3, 0.84), r * np.array([0.15, 0.07, 0.09]), f, k)
+        self.limb(at(0, 0.12, 0.76), at(0, -0.24, 0.96 if not child else 0.9), 0.05 * r, (0.055 if child else 0.09) * r, k)  # nose
+        self.blob(at(0, -0.3, 0.84), r * np.array([0.12 if child else 0.15, 0.05, 0.07]), f, 0.7 * k)
         self.blob(at(0, -0.49, 0.74), r * np.array([0.21, 0.055, 0.1]), f, 0.5 * k)  # lips
         self.blob(at(0, -0.6, 0.72), r * np.array([0.16, 0.055, 0.1]), f, 0.5 * k)
         self.blob(at(0, -0.545, 0.84), r * np.array([0.19, 0.018, 0.08]), f, 0.3 * k, take=True)
