@@ -1,0 +1,23 @@
+{
+  "title": "The Great Exhibition",
+  "subtitle": "Crystal Palace, London, 1851",
+  "stops": {
+    "overview": "Overview",
+    "reactions": "Reactions"
+  },
+  "stopListLabel": "Places in the hall",
+  "resetView": "Reset view",
+  "help": "Drag to look around. Scroll to zoom.",
+  "sceneLabel": "3D view of the Crystal Palace hall",
+  "simplified": "This hall is simplified for teaching. It is not a full reconstruction.",
+  "shownLarger": "Shown at {scale} times actual size",
+  "noWebgl": "This browser cannot show the 3D hall. The exhibits are listed here instead.",
+  "loading": "Building the hall",
+  "framesPerSecond": "frames per second",
+  "checkNotes": {
+    "original-catalogue": "Matches the V&A page, but not yet the original catalogue",
+    "exact-page": "Exact page",
+    "original-date": "When he first wrote it",
+    "punctuation-and-page": "Punctuation and page"
+  }
+}

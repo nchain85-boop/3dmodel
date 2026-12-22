@@ -1,0 +1,36 @@
+[
+  {
+    "id": "victorian-era",
+    "start": 1837,
+    "end": 1901,
+    "open": false,
+    "influences": [
+      "arts-and-crafts"
+    ]
+  },
+  {
+    "id": "great-exhibition",
+    "start": 1851,
+    "end": 1851,
+    "open": true,
+    "influences": [
+      "arts-and-crafts"
+    ]
+  },
+  {
+    "id": "arts-and-crafts",
+    "start": 1880,
+    "end": 1914,
+    "open": false,
+    "influences": [
+      "art-nouveau"
+    ]
+  },
+  {
+    "id": "art-nouveau",
+    "start": 1890,
+    "end": 1914,
+    "open": false,
+    "influences": []
+  }
+]

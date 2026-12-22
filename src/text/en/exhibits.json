@@ -1,0 +1,86 @@
+{
+  "nasmyth-steam-hammer": {
+    "name": "Steam hammer",
+    "dateAndPlace": "1851, Patricroft, near Manchester",
+    "maker": "James Nasmyth",
+    "expanded": null
+  },
+  "walmsley-tablecloth": {
+    "name": "Jacquard tablecloth showing the Crystal Palace",
+    "dateAndPlace": "1851, Failsworth, Lancashire",
+    "maker": "Firm of Henry Walmsley. Designer not recorded.",
+    "keywords": [
+      "Pictorial",
+      "Symmetrical border",
+      "Dense ornament",
+      "Commemorative"
+    ],
+    "keyIdea": "A power loom could now weave a picture of great complexity. The question for designers became whether it should.",
+    "expanded": {
+      "materialsAndProcess": {
+        "text": "Red silk and dark blue wool, woven on a power-driven Jacquard loom. About 84,000 punched cards told the loom which threads to lift.",
+        "sourceIds": [
+          "vam-t73-1972"
+        ],
+        "status": "verified"
+      },
+      "historicalBackground": {
+        "text": "Four examples of this design were shown at the Great Exhibition, in class XI, no. 51. The Exhibition building fills the centre, and figures of Asia, Europe, Africa and America fill the borders.",
+        "sourceIds": [
+          "vam-t73-1972"
+        ],
+        "status": "verified"
+      },
+      "socialImpact": {
+        "text": "The cloth was made to display skill, not to sell for home use. It shows how exhibitions rewarded technical display, even when the result was far from everyday needs.",
+        "sourceIds": [
+          "vam-t73-1972"
+        ],
+        "status": "verified"
+      },
+      "earlierLink": {
+        "text": "The Jacquard mechanism, developed in France in the early 1800s, made this kind of pattern possible.",
+        "sourceIds": [],
+        "status": "to-be-checked"
+      },
+      "laterLink": {
+        "text": "William Morris's firm later sold woven textiles with flat, repeating patterns instead of pictures.",
+        "sourceIds": [],
+        "status": "to-be-checked"
+      },
+      "discussionQuestion": "If a machine makes complex ornament easy, what should limit how much a designer uses?"
+    },
+    "teacherScript": "Look at the centre of the cloth first. You are standing inside the building it shows. Now look at the borders: four continents, figures and animals, with almost nothing repeated. This took about 84,000 punched cards. Ask the class: is this good design, or good engineering?"
+  },
+  "osler-crystal-fountain": {
+    "name": "Crystal Fountain",
+    "dateAndPlace": "1851, Birmingham",
+    "maker": "F. & C. Osler",
+    "keywords": [
+      "Transparent",
+      "Tiered",
+      "Cut glass",
+      "Monumental"
+    ],
+    "keyIdea": "Iron bars inside the glass carry the weight, but visitors saw only glass. Should a design show how it stands up?",
+    "expanded": null
+  },
+  "minton-centrepiece": {
+    "name": "\"Victoria pierced\" centrepiece",
+    "dateAndPlace": "1851, Stoke-on-Trent",
+    "maker": "Minton. Modelled by Pierre-Emile Jeannest, painted by Thomas Kirkby.",
+    "expanded": null
+  },
+  "gueyton-casket": {
+    "name": "Jewelled silver casket",
+    "dateAndPlace": "About 1851, Paris",
+    "maker": "Alexandre Gueyton",
+    "expanded": null
+  },
+  "pugin-armoire": {
+    "name": "Carved oak armoire",
+    "dateAndPlace": "1850-1851, London",
+    "maker": "Designed by A. W. N. Pugin, made by J. G. Crace",
+    "expanded": null
+  }
+}

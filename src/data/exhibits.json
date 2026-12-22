@@ -1,0 +1,115 @@
+[
+  {
+    "id": "nasmyth-steam-hammer",
+    "category": "machinery",
+    "order": 1,
+    "year": 1851,
+    "accession": null,
+    "actualSizeCm": null,
+    "displayScale": 1,
+    "model": {
+      "kind": "placeholder",
+      "shape": "steam-hammer"
+    },
+    "sourceIds": [
+      "rct-steam-hammer",
+      "jury-class-6"
+    ]
+  },
+  {
+    "id": "walmsley-tablecloth",
+    "category": "textiles",
+    "order": 2,
+    "year": 1851,
+    "accession": "V&A T.73-1972",
+    "actualSizeCm": {
+      "width": 242,
+      "height": 201
+    },
+    "displayScale": 1,
+    "model": {
+      "kind": "placeholder",
+      "shape": "hanging-cloth"
+    },
+    "sourceIds": [
+      "vam-t73-1972"
+    ]
+  },
+  {
+    "id": "osler-crystal-fountain",
+    "category": "glass",
+    "order": 3,
+    "year": 1851,
+    "accession": null,
+    "actualSizeCm": {
+      "width": null,
+      "height": 823
+    },
+    "displayScale": 1,
+    "model": {
+      "kind": "placeholder",
+      "shape": "crystal-fountain"
+    },
+    "sourceIds": [
+      "rct-crystal-fountain",
+      "spillman-osler"
+    ]
+  },
+  {
+    "id": "minton-centrepiece",
+    "category": "ceramics",
+    "order": 4,
+    "year": 1851,
+    "accession": "V&A 454-1854",
+    "actualSizeCm": {
+      "width": 41,
+      "height": 71
+    },
+    "displayScale": 2,
+    "model": {
+      "kind": "placeholder",
+      "shape": "centrepiece"
+    },
+    "sourceIds": [
+      "vam-454-1854"
+    ]
+  },
+  {
+    "id": "gueyton-casket",
+    "category": "metalwork",
+    "order": 5,
+    "year": 1851,
+    "accession": "V&A 155-1852",
+    "actualSizeCm": {
+      "width": 17.5,
+      "height": 16.2
+    },
+    "displayScale": 6,
+    "model": {
+      "kind": "placeholder",
+      "shape": "casket"
+    },
+    "sourceIds": [
+      "vam-155-1852"
+    ]
+  },
+  {
+    "id": "pugin-armoire",
+    "category": "furniture",
+    "order": 6,
+    "year": 1851,
+    "accession": "V&A 25:1 to 3-1852",
+    "actualSizeCm": {
+      "width": 308.5,
+      "height": 243.5
+    },
+    "displayScale": 1,
+    "model": {
+      "kind": "placeholder",
+      "shape": "armoire"
+    },
+    "sourceIds": [
+      "vam-25-1852"
+    ]
+  }
+]
