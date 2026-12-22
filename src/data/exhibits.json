@@ -131,7 +131,8 @@
     "displayScale": 6,
     "model": {
       "kind": "placeholder",
-      "shape": "casket"
+      "shape": "casket",
+      "carved": "casket"
     },
     "sourceIds": [
       "vam-155-1852"
@@ -139,11 +140,11 @@
     "details": [
       {
         "id": "roof",
-        "at": [-0.05, 0.14, 0.027]
+        "at": [-0.045, 0.097, 0.034]
       },
       {
         "id": "jewels",
-        "at": [0.05, 0.06, 0.052]
+        "at": [0.044, 0.0595, 0.036]
       }
     ]
   },

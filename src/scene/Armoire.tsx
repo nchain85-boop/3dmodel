@@ -1,5 +1,5 @@
 import { useLoader, useThree } from '@react-three/fiber';
-import { Component, type ReactNode, Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import {
   BufferAttribute,
   CanvasTexture,
@@ -7,16 +7,15 @@ import {
   DoubleSide,
   Mesh,
   MeshStandardMaterial,
-  PMREMGenerator,
   RepeatWrapping,
   SRGBColorSpace,
   type Texture,
   TextureLoader,
   Vector2,
 } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { KeepDrawn, useReflections } from './Carved.tsx';
 import { armoireParts, DEVICE_COUNT } from './armoireParts.ts';
 import { Ink } from './Ink.tsx';
 import { THEME } from './theme.ts';
@@ -149,23 +148,6 @@ function drawShields() {
   return texture;
 }
 
-/** A soft room for the brass to reflect. Without one, metal looks flat. */
-function useReflections() {
-  const { gl, invalidate } = useThree();
-  const [reflections, setReflections] = useState<Texture | null>(null);
-  useEffect(() => {
-    const generator = new PMREMGenerator(gl);
-    const room = new RoomEnvironment();
-    const target = generator.fromScene(room, 0.04);
-    room.dispose();
-    generator.dispose();
-    setReflections(target.texture);
-    invalidate();
-    return () => target.dispose();
-  }, [gl, invalidate]);
-  return reflections;
-}
-
 interface Reflected {
   reflections: Texture | null;
 }
@@ -247,17 +229,6 @@ function grainFromFront(part: Mesh) {
   const uv = new Float32Array(at.count * 2);
   for (let i = 0; i < at.count; i++) uv.set([(at.getX(i) * sx + part.position.x) * 2, at.getY(i) * sy + part.position.y], i * 2);
   return new BufferAttribute(uv, 2);
-}
-
-/** If the carved model cannot be fetched, the drawn one stays. */
-class KeepDrawn extends Component<{ drawn: ReactNode; children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  override render() {
-    return this.state.failed ? this.props.drawn : this.props.children;
-  }
 }
 
 /** A detailed model keeps its own colours. Its plinth shows that it is selected. */

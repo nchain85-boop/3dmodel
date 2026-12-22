@@ -168,17 +168,18 @@ test('without 3D, the same text is shown as a list', async ({ page }) => {
   await expect(page.getByText('84,000')).toBeVisible();
 });
 
-test('the carved armoire is fetched only when it is opened', async ({ page }) => {
-  const models: number[] = [];
-  page.on('response', (r) => {
-    if (r.url().endsWith('.glb')) models.push(r.status());
+for (const [button, file] of [['6 Furniture', 'armoire'], ['5 Metalwork', 'casket']] as const)
+  test(`the carved ${file} is fetched only when it is opened`, async ({ page }) => {
+    const models: string[] = [];
+    page.on('response', (r) => {
+      if (r.url().endsWith('.glb') && !r.url().endsWith('-far.glb')) models.push(`${r.status()} ${r.url().split('/').pop()}`);
+    });
+    await page.goto(`./${HALL}overview`);
+    await settled(page);
+    expect(models).toEqual([]);
+    await page.getByRole('button', { name: button }).first().click();
+    await expect.poll(() => models).toEqual([`200 ${file}.glb`]);
   });
-  await page.goto(`./${HALL}overview`);
-  await settled(page);
-  expect(models).toEqual([]);
-  await page.getByRole('button', { name: '6 Furniture' }).first().click();
-  await expect.poll(() => models).toEqual([200]);
-});
 
 test('the armoire is still drawn if its carved model cannot be fetched', async ({ page }) => {
   await page.route('**/*.glb', (route) => route.abort());

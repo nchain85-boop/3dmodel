@@ -3,6 +3,7 @@ import { useThree } from '@react-three/fiber';
 import { Suspense, useEffect } from 'react';
 import { exhibits } from '../content/content.ts';
 import type { Exhibit } from '../content/schema.ts';
+import { Carved } from './Carved.tsx';
 import { EXHIBIT_POSITIONS, facing, PLINTHS, REACTIONS_POSITION } from './layout.ts';
 import { Placeholder, Plinth } from './placeholders.tsx';
 
@@ -24,7 +25,7 @@ function ExhibitModel({ exhibit, selected }: { exhibit: Exhibit; selected: boole
   const { model, displayScale } = exhibit;
   const position = EXHIBIT_POSITIONS[exhibit.id];
   const plinth = PLINTHS[exhibit.id];
-  const detailed = model.kind === 'glb' || model.shape === 'armoire';
+  const detailed = model.kind === 'glb' || model.shape === 'armoire' || Boolean(model.carved);
   return (
     <group position={[...position]} rotation-y={facing(position)}>
       {plinth && <Plinth {...plinth} selected={selected && detailed} />}
@@ -33,6 +34,8 @@ function ExhibitModel({ exhibit, selected }: { exhibit: Exhibit; selected: boole
           <Suspense fallback={null}>
             <GlbModel file={model.file} />
           </Suspense>
+        ) : model.carved ? (
+          <Carved name={model.carved} selected={selected} drawn={<Placeholder shape={model.shape} selected={false} />} />
         ) : (
           <Placeholder shape={model.shape} selected={selected} />
         )}

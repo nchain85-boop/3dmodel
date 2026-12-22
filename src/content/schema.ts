@@ -29,6 +29,8 @@ const modelSchema = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('placeholder'),
     shape: z.enum(['steam-hammer', 'hanging-cloth', 'crystal-fountain', 'centrepiece', 'casket', 'armoire']),
+    /** The name of a finely carved model, made by scripts/models. The drawn shape shows until it has loaded. */
+    carved: z.string().regex(/^[\w-]+$/).optional(),
   }),
   // The file goes in public/models. It must stand on y = 0, face +z and be in metres.
   z.strictObject({ kind: z.literal('glb'), file: z.string().regex(/^[\w-]+\.glb$/) }),

@@ -3,3 +3,4 @@ dist
 test-results
 playwright-report
 review-copy.md
+__pycache__
