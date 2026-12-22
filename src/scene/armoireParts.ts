@@ -37,19 +37,22 @@ export type ArmoirePart = 'oak' | 'carving' | 'brass' | 'lining' | 'shield';
 type Part = ArmoirePart;
 type Parts = Record<Part, BufferGeometry[]>;
 
+/** How finely round shapes are cut: 1 for the page, more for the model that Blender works from. */
+let fine = 1;
+
 const box = (w: number, h: number, d: number, x: number, y: number, z: number) => new BoxGeometry(w, h, d).translate(x, y, z);
 
 const tube = (points: [number, number][], z: number, radius: number, closed = false) =>
-  new TubeGeometry(new CatmullRomCurve3(points.map(([x, y]) => new Vector3(x, y, z)), closed), points.length > 8 ? points.length * 2 : points.length * 4, radius, 6, closed);
+  new TubeGeometry(new CatmullRomCurve3(points.map(([x, y]) => new Vector3(x, y, z)), closed), (points.length > 8 ? points.length * 2 : points.length * 4) * fine, radius, 6 * fine, closed);
 
 const ring = (radius: number, thickness: number, x: number, y: number, z: number) =>
-  new TorusGeometry(radius, thickness, 6, radius > 0.05 ? 20 : 12).translate(x, y, z);
+  new TorusGeometry(radius, thickness, 6 * fine, (radius > 0.05 ? 20 : 12) * fine).translate(x, y, z);
 
 const ball = (radius: number, x: number, y: number, z: number, stretch = 1) =>
-  new SphereGeometry(radius, 8, 6).scale(1, stretch, 1).translate(x, y, z);
+  new SphereGeometry(radius, 8 * fine, 6 * fine).scale(1, stretch, 1).translate(x, y, z);
 
 const slab = (shape: Shape, depth: number, x: number, y: number, z: number) =>
-  new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 10 }).translate(x, y, z);
+  new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 10 * fine }).translate(x, y, z);
 
 /** Four lobes round a point. */
 const quatrefoil = (radius: number, x: number, y: number, z: number) =>
@@ -58,19 +61,25 @@ const quatrefoil = (radius: number, x: number, y: number, z: number) =>
     return ring(radius * 0.48, radius * 0.13, x + radius * 0.5 * Math.cos(angle), y + radius * 0.5 * Math.sin(angle), z);
   });
 
-/** Half of a pointed arch, from the springing to the point. */
-const archSide = (x: number, half: number, foot: number, spring: number, point: number, side: number): [number, number][] => [
-  [x + side * half, foot],
-  [x + side * half, spring],
-  [x + side * half * 0.82, spring + (point - spring) * 0.45],
-  [x + side * half * 0.3, spring + (point - spring) * 0.8],
-  [x, point],
-];
+/** Half of a pointed arch: straight up from the foot, then one arc from the springing to the point. */
+function archSide(x: number, half: number, foot: number, spring: number, point: number, side: number): [number, number][] {
+  const rise = point - spring;
+  const radius = (half * half + rise * rise) / (2 * half);
+  const sweep = Math.asin(Math.min(1, rise / radius));
+  return [
+    [x + side * half, foot],
+    [x + side * half, (foot + spring) / 2],
+    ...Array.from({ length: 8 }, (_, i): [number, number] => {
+      const angle = (sweep * i) / 7;
+      return [x + side * (half - radius + radius * Math.cos(angle)), spring + radius * Math.sin(angle)];
+    }),
+  ];
+}
 
 /** A carved leaf that grows up from the origin, faces +z and curls forward at its tip. */
 function leaf(length: number, width: number, curl: number, lobes = 4) {
-  const rows = lobes * 3;
-  const columns = 4;
+  const rows = lobes * 3 * fine;
+  const columns = 4 * fine;
   const at: number[] = [];
   const index: number[] = [];
   for (let i = 0; i <= rows; i++) {
@@ -79,8 +88,10 @@ function leaf(length: number, width: number, curl: number, lobes = 4) {
     const reach = (width / 2) * Math.sin(Math.PI * Math.min(1, 0.12 + u * 0.88)) * (0.78 + 0.32 * Math.abs(Math.sin(u * Math.PI * lobes)));
     for (let j = 0; j <= columns; j++) {
       const v = (j / columns) * 2 - 1;
-      const cup = 0.22 * width * (1 - Math.abs(v)) ** 1.4 - 0.06 * width * Math.abs(v);
-      at.push(v * reach, u * length - Math.max(0, u - 0.7) * length * 0.5, cup + curl * u * u);
+      const cup = 0.24 * width * (1 - Math.abs(v)) ** 1.4 - 0.06 * width * Math.abs(v);
+      // Close up, each lobe has its own hollow and vein.
+      const vein = fine > 1 ? 0.075 * width * Math.abs(v) * Math.cos((u * lobes - Math.abs(v) * 0.7) * Math.PI * 2) : 0;
+      at.push(v * reach, u * length - Math.max(0, u - 0.7) * length * 0.5, cup + vein + curl * u * u);
       if (i < rows && j < columns) {
         const k = i * (columns + 1) + j;
         index.push(k, k + 1, k + columns + 1, k + 1, k + columns + 2, k + columns + 1);
@@ -141,7 +152,7 @@ function scales(parts: Parts, x: number, z: number, from: number, to: number) {
     for (let row = 0, y = to; y > from; row++, y -= size * 0.95)
       for (const dx of row % 2 ? [-size, size] : [0])
         parts.carving.push(
-          new CircleGeometry(size * 1.15, 6, Math.PI, Math.PI)
+          new CircleGeometry(size * 1.15, 6 * fine, Math.PI, Math.PI)
             .rotateX(-0.35)
             .translate(dx, y, 0.064)
             .rotateY((face * Math.PI) / 4)
@@ -233,14 +244,13 @@ function lock(parts: Parts, x: number, y: number) {
 function light(parts: Parts, x: number, half: number, foot: number, spring: number, point: number, z: number, radius: number) {
   for (const s of [-1, 1]) {
     parts.carving.push(tube(archSide(x, half, foot, spring, point, s), z, radius));
+    // Two hollows meet at the cusp, which ends in a small bud.
+    const rise = point - spring;
+    const cusp: [number, number] = [x + s * half * 0.4, spring + rise * 0.42];
     parts.carving.push(
-      tube([
-        [x + s * half * 0.95, spring - half * 0.15],
-        [x + s * half * 0.35, spring + half * 0.12],
-        [x + s * half * 0.62, spring + (point - spring) * 0.4],
-        [x + s * half * 0.12, spring + (point - spring) * 0.52],
-        [x, spring + (point - spring) * 0.86],
-      ], z - 0.003, radius * 0.6),
+      tube([[x + s * half * 0.97, spring - half * 0.25], [x + s * half * 0.86, spring + rise * 0.2], [x + s * half * 0.66, spring + rise * 0.4], cusp], z - 0.003, radius * 0.6),
+      tube([cusp, [x + s * half * 0.42, spring + rise * 0.6], [x + s * half * 0.24, spring + rise * 0.78], [x, spring + rise * 0.88]], z - 0.003, radius * 0.6),
+      ball(radius * 0.95, cusp[0] - s * radius * 0.4, cusp[1], z - 0.002),
     );
   }
 }
@@ -495,7 +505,7 @@ function hollows(g: BufferGeometry, part: Part) {
   g.setAttribute('color', new BufferAttribute(colors, 3));
 }
 
-function build(): Record<Part, BufferGeometry> {
+function pieces(): Parts {
   const parts: Parts = { oak: [], carving: [], brass: [], lining: [], shield: [] };
   // The case is hollow behind the brass, so the red lining can be seen.
   parts.oak.push(box(0.88, 1.76, 0.46, -1.03, 1.17, -0.04), box(0.88, 1.76, 0.46, 1.03, 1.17, -0.04));
@@ -538,6 +548,21 @@ function build(): Record<Part, BufferGeometry> {
   }
   gallery(parts);
   ends(parts);
+  return parts;
+}
+
+/** Every piece on its own, finely cut. scripts/armoire uses these. */
+export function finePieces(): Parts {
+  fine = 3;
+  try {
+    return pieces();
+  } finally {
+    fine = 1;
+  }
+}
+
+function build(): Record<Part, BufferGeometry> {
+  const parts = pieces();
 
   // Merged by colour, so all this carving costs only a few draw calls.
   const merged = {} as Record<Part, BufferGeometry>;

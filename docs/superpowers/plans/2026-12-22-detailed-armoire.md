@@ -10,3 +10,5 @@ or the colours of the painted shields, so ours are in an arbitrary order, and th
 - [x] The labels meet the hinges, the carving and the shields.
 - [x] Second round, after the teacher asked for more detail: wood grain, darkened hollows, leaves, stepped mouldings,
   reflecting brass and painted shields. The camera may come closer.
+- [x] Third round, after the teacher asked for still more: `scripts/armoire` carves the model in Blender and bakes its
+  shading. The page draws the lighter armoire first and swaps in the carved one (about 3 MB) when a visitor opens it.

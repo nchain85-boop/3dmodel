@@ -1,7 +1,22 @@
-import { useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useState } from 'react';
-import { CanvasTexture, DoubleSide, PMREMGenerator, RepeatWrapping, SRGBColorSpace, type Texture } from 'three';
+import { useLoader, useThree } from '@react-three/fiber';
+import { Component, type ReactNode, Suspense, useEffect, useMemo, useState } from 'react';
+import {
+  BufferAttribute,
+  CanvasTexture,
+  Color,
+  DoubleSide,
+  Mesh,
+  MeshStandardMaterial,
+  PMREMGenerator,
+  RepeatWrapping,
+  SRGBColorSpace,
+  type Texture,
+  TextureLoader,
+  Vector2,
+} from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { armoireParts, DEVICE_COUNT } from './armoireParts.ts';
 import { Ink } from './Ink.tsx';
 import { THEME } from './theme.ts';
@@ -151,20 +166,15 @@ function useReflections() {
   return reflections;
 }
 
-/** A detailed model keeps its own colours. Its plinth shows that it is selected. */
-export function Armoire() {
-  const { oak, carving, brass, lining, shield } = armoireParts();
+interface Reflected {
+  reflections: Texture | null;
+}
+
+/** Drawn from code, so it is there at once. The carved model takes its place when it has loaded. */
+function DrawnArmoire({ reflections }: Reflected) {
+  const { oak, carving, brass, lining } = armoireParts();
   const wood = useMemo(drawOak, []);
-  const shields = useMemo(drawShields, []);
-  const reflections = useReflections();
-  const gl = useThree((s) => s.gl);
-  useEffect(() => {
-    gl.shadowMap.needsUpdate = true;
-    return () => {
-      wood.dispose();
-      shields.dispose();
-    };
-  }, [gl, wood, shields]);
+  useEffect(() => () => wood.dispose(), [wood]);
   return (
     <>
       <Ink geometry={oak} color={THEME.oak} angle={62} inkOpacity={0.45} finish={{ map: wood, bumpMap: wood, bumpScale: 1, vertexColors: true, roughness: 0.62 }} />
@@ -176,7 +186,101 @@ export function Armoire() {
         finish={{ vertexColors: true, metalness: 0.8, roughness: 0.34, envMap: reflections, envMapIntensity: 0.95, side: DoubleSide }}
       />
       <Ink geometry={lining} color={THEME.lining} angle={180} finish={{ vertexColors: true, roughness: 1 }} />
-      <Ink geometry={shield} color="#ffffff" finish={{ map: shields }} />
+    </>
+  );
+}
+
+const FOLDER = './models/armoire/';
+
+/** The finely carved model that scripts/armoire makes in Blender. Its shading is baked in. */
+function CarvedArmoire({ reflections }: Reflected) {
+  const { scene } = useLoader(GLTFLoader, `${FOLDER}armoire.glb`, (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
+  const [grain, relief, shade] = useLoader(TextureLoader, ['oak.webp', 'oak-normal.webp', 'shade.webp'].map((f) => FOLDER + f)) as [Texture, Texture, Texture];
+  const { gl, invalidate } = useThree();
+
+  useEffect(() => {
+    for (const t of [grain, relief]) {
+      t.wrapS = t.wrapT = RepeatWrapping;
+      t.anisotropy = 8;
+    }
+    grain.colorSpace = SRGBColorSpace;
+    shade.flipY = false;
+    for (const t of [grain, relief, shade]) t.needsUpdate = true;
+    // The oak has two sets of coordinates: the first for the grain, the second for the shading.
+    const shadeOn = (channel: number) => {
+      const t = shade.clone();
+      t.channel = channel;
+      return t;
+    };
+    const polish = { envMap: reflections, envMapIntensity: 0.5, roughness: 0.5 };
+    const [oakShade, liningShade] = [shadeOn(1), shadeOn(0)];
+    const materials: Record<string, MeshStandardMaterial> = {
+      oak: new MeshStandardMaterial({ ...polish, map: grain, normalMap: relief, aoMap: oakShade, color: '#e6d8c4' }),
+      carving: new MeshStandardMaterial({ ...polish, map: grain, normalMap: relief, normalScale: new Vector2(0.5, 0.5), vertexColors: true, color: new Color(1.4, 1.27, 1.1) }),
+      brass: new MeshStandardMaterial({ vertexColors: true, color: THEME.brass, metalness: 0.9, roughness: 0.28, envMap: reflections, envMapIntensity: 1.1 }),
+      lining: new MeshStandardMaterial({ color: THEME.lining, roughness: 1, aoMap: liningShade }),
+    };
+    scene.traverse((part) => {
+      if (!(part instanceof Mesh)) return;
+      const name = part.name in materials ? part.name : part.parent!.name;
+      part.material = materials[name]!;
+      part.castShadow = part.receiveShadow = true;
+      if (name === 'carving' && !part.geometry.attributes.uv) part.geometry.setAttribute('uv', grainFromFront(part));
+    });
+    gl.shadowMap.needsUpdate = true;
+    invalidate();
+    return () => {
+      for (const m of Object.values(materials)) m.dispose();
+      oakShade.dispose();
+      liningShade.dispose();
+    };
+  }, [scene, grain, relief, shade, reflections, gl, invalidate]);
+
+  return <primitive object={scene} />;
+}
+
+/** Lets the grain run up through the carving, as if it were cut from the boards behind it. */
+function grainFromFront(part: Mesh) {
+  part.updateWorldMatrix(true, false);
+  const at = part.geometry.attributes.position!;
+  const { x: sx, y: sy } = part.scale;
+  const uv = new Float32Array(at.count * 2);
+  for (let i = 0; i < at.count; i++) uv.set([(at.getX(i) * sx + part.position.x) * 2, at.getY(i) * sy + part.position.y], i * 2);
+  return new BufferAttribute(uv, 2);
+}
+
+/** If the carved model cannot be fetched, the drawn one stays. */
+class KeepDrawn extends Component<{ drawn: ReactNode; children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override render() {
+    return this.state.failed ? this.props.drawn : this.props.children;
+  }
+}
+
+/** A detailed model keeps its own colours. Its plinth shows that it is selected. */
+export function Armoire({ selected }: { selected: boolean }) {
+  // The carved model is fetched on the first visit, so that the hall itself opens quickly.
+  const [visited, setVisited] = useState(selected);
+  if (selected && !visited) setVisited(true);
+  const reflections = useReflections();
+  const drawn = <DrawnArmoire reflections={reflections} />;
+  const shields = useMemo(drawShields, []);
+  useEffect(() => () => shields.dispose(), [shields]);
+  return (
+    <>
+      {visited ? (
+        <KeepDrawn drawn={drawn}>
+          <Suspense fallback={drawn}>
+            <CarvedArmoire reflections={reflections} />
+          </Suspense>
+        </KeepDrawn>
+      ) : (
+        drawn
+      )}
+      <Ink geometry={armoireParts().shield} color="#ffffff" finish={{ map: shields }} />
     </>
   );
 }

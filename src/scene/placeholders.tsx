@@ -215,17 +215,17 @@ function ReadingStand(t: Tones) {
   );
 }
 
-const SHAPES: Record<PlaceholderShape, (tones: Tones) => ReactNode> = {
+const SHAPES: Record<Exclude<PlaceholderShape, 'armoire'>, (tones: Tones) => ReactNode> = {
   'steam-hammer': SteamHammer,
   'hanging-cloth': HangingCloth,
   'crystal-fountain': CrystalFountain,
   centrepiece: Centrepiece,
   casket: Casket,
-  armoire: Armoire,
   'reading-stand': ReadingStand,
 };
 
 export function Placeholder({ shape, selected }: { shape: PlaceholderShape; selected: boolean }) {
+  if (shape === 'armoire') return <Armoire selected={selected} />;
   const Draw = SHAPES[shape];
   return <Draw {...(selected ? { main: THEME.selected, ink: THEME.selectedInk } : { main: THEME.object, ink: THEME.ink })} />;
 }

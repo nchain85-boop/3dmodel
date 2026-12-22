@@ -167,3 +167,22 @@ test('without 3D, the same text is shown as a list', async ({ page }) => {
   await expect(page.locator('main li h2')).toHaveCount(6);
   await expect(page.getByText('84,000')).toBeVisible();
 });
+
+test('the carved armoire is fetched only when it is opened', async ({ page }) => {
+  const models: number[] = [];
+  page.on('response', (r) => {
+    if (r.url().endsWith('.glb')) models.push(r.status());
+  });
+  await page.goto(`./${HALL}overview`);
+  await settled(page);
+  expect(models).toEqual([]);
+  await page.getByRole('button', { name: '6 Furniture' }).first().click();
+  await expect.poll(() => models).toEqual([200]);
+});
+
+test('the armoire is still drawn if its carved model cannot be fetched', async ({ page }) => {
+  await page.route('**/*.glb', (route) => route.abort());
+  await page.goto(`./${HALL}pugin-armoire/read`);
+  await settled(page);
+  await expect(page.locator('.part-labels p')).toHaveCount(3);
+});
