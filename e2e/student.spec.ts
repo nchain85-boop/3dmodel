@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { EXHIBIT_IDS } from '../src/content/schema.ts';
+import exhibits from '../src/data/exhibits.json' with { type: 'json' };
 import sources from '../src/data/sources.json' with { type: 'json' };
 
 const HALL = '#/great-exhibition/student/';
@@ -135,4 +136,34 @@ test('the first visit to the hall loads less than 5 MB', async ({ page }) => {
   await settled(page);
   expect(bytes).toBeGreaterThan(500_000);
   expect(bytes).toBeLessThan(5_000_000);
+});
+
+test('each exhibit has labels for its details, inside the picture', async ({ page }, info) => {
+  for (const { id, details } of exhibits) {
+    await page.goto(`./${HALL}${id}/read`);
+    await settled(page);
+    const labels = page.locator('.part-labels p');
+    await expect(labels).toHaveCount(details.length);
+    const stage = (await canvas(page).boundingBox())!;
+    const lines = await page.locator('.part-labels line').evaluateAll((all) => all.map((l) => Number(l.getAttribute('x2'))));
+    for (const [i, label] of (await labels.all()).entries()) {
+      const box = (await label.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(stage.width);
+      // A label never covers the point it names.
+      expect(lines[i]! < box.x || lines[i]! > box.x + box.width).toBe(true);
+    }
+    await page.screenshot({ path: `test-results/details/${info.project.name}-${id}.png` });
+  }
+  await page.getByRole('button', { name: 'Labels' }).click();
+  await expect(page.locator('.part-labels p')).toHaveCount(0);
+});
+
+test('without 3D, the same text is shown as a list', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto(`./${HALL}overview`);
+  await expect(page.locator('main li h2')).toHaveCount(6);
+  await expect(page.getByText('84,000')).toBeVisible();
 });

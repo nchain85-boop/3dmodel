@@ -43,6 +43,8 @@ export const exhibitSchema = z.strictObject({
   actualSizeCm: z.strictObject({ width: z.number().nullable(), height: z.number() }).nullable(),
   displayScale: z.number().min(1),
   model: modelSchema,
+  /** Points to label on the exhibit, in metres from the middle of its base at actual size. It faces +z. */
+  details: z.array(z.strictObject({ id: z.string().min(1), at: z.tuple([z.number(), z.number(), z.number()]) })).min(2).max(3),
   sourceIds: z.array(z.string()).min(1),
 });
 
@@ -97,6 +99,8 @@ export const exhibitTextSchema = z.strictObject({
     })
     .nullable(),
   teacherScript: z.string().min(1).optional(),
+  /** Words for each labelled point in data/exhibits.json. */
+  details: z.record(z.string(), z.string().min(1)),
 });
 
 export const timelineTextSchema = z.strictObject({ name: z.string().min(1), note: z.string().min(1) });

@@ -37,6 +37,27 @@ export const EXHIBIT_POSITIONS: Record<ExhibitId, Vec3> = {
 };
 export const REACTIONS_POSITION: Vec3 = [AISLE_X, 0, -7.5 * BAY];
 
+/** Small and precious exhibits stand on a plinth. */
+export const PLINTHS: Partial<Record<ExhibitId, { width: number; height: number; depth: number }>> = {
+  'minton-centrepiece': { width: 1, height: 0.95, depth: 1 },
+  'gueyton-casket': { width: 1.3, height: 1, depth: 0.9 },
+  'pugin-armoire': { width: 3.4, height: 0.2, depth: 1 },
+};
+
+/** Aisle exhibits face the nave. The fountain looks the same from every side. */
+export const facing = ([x]: Vec3) => (x === 0 ? 0 : x > 0 ? -Math.PI / 2 : Math.PI / 2);
+
+/** Where a point on an exhibit is in the hall. */
+export function onExhibit(id: ExhibitId, scale: number, [x, y, z]: Vec3): Vec3 {
+  const [px, py, pz] = EXHIBIT_POSITIONS[id];
+  const turn = facing(EXHIBIT_POSITIONS[id]);
+  return [
+    px + scale * (x * Math.cos(turn) + z * Math.sin(turn)),
+    py + (PLINTHS[id]?.height ?? 0) + scale * y,
+    pz + scale * (z * Math.cos(turn) - x * Math.sin(turn)),
+  ];
+}
+
 /** True when a point is inside the glass, above the floor and at least `margin` from both. */
 export function insideHall([x, y, z]: Vec3, margin = 0): boolean {
   const ax = Math.abs(x);

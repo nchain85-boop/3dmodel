@@ -12,7 +12,7 @@ const FONT = "150px 'IM Fell Double Pica', 'Noto Serif SC', Georgia, serif";
 const WIDTH = 2.5;
 const HEIGHT = 0.62;
 /** How high each sign hangs, so that it clears the exhibit and stays in the picture. */
-const HANGS_AT: Partial<Record<StopId, number>> = { 'nasmyth-steam-hammer': 6.7, 'gueyton-casket': 3.7 };
+const HANGS_AT: Partial<Record<StopId, number>> = { 'nasmyth-steam-hammer': 6.7, 'minton-centrepiece': 4.3, 'gueyton-casket': 3.7 };
 const board = new BoxGeometry(WIDTH + 0.12, HEIGHT + 0.12, 0.06);
 
 function drawSign(text: string) {

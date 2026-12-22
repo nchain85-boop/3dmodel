@@ -50,7 +50,12 @@
       "Powerful"
     ],
     "keyIdea": "Its shape comes from its work, and each main part has a job to do. Can a machine be good design if beauty was not the aim?",
-    "teacherScript": "Start with the frame. Two legs stand apart so that people can reach the work between them. The hammer-head runs up and down in the middle. What you see are mostly working parts. Remember this shape, because the next exhibits are covered in decoration. Ask the class: is this object designed, or only engineered?"
+    "teacherScript": "Start with the frame. Two legs stand apart so that people can reach the work between them. The hammer-head runs up and down in the middle. What you see are mostly working parts. Remember this shape, because the next exhibits are covered in decoration. Ask the class: is this object designed, or only engineered?",
+    "details": {
+      "cylinder": "Steam cylinder",
+      "head": "Hammer-head",
+      "frame": "Upright frame"
+    }
   },
   "walmsley-tablecloth": {
     "name": "Jacquard tablecloth showing the Crystal Palace",
@@ -101,7 +106,11 @@
       },
       "discussionQuestion": "If a machine makes complex ornament easy, what should limit how much a designer uses?"
     },
-    "teacherScript": "Look at the centre of the cloth first. You are standing inside the building it shows. Now look at the side borders: four continents, shown as figures and animals. The design is said to have needed 84,000 punched cards. Ask the class: is this good design, or good engineering?"
+    "teacherScript": "Look at the centre of the cloth first. You are standing inside the building it shows. Now look at the side borders: four continents, shown as figures and animals. The design is said to have needed 84,000 punched cards. Ask the class: is this good design, or good engineering?",
+    "details": {
+      "building": "The Exhibition building",
+      "borders": "Four continents in the side borders"
+    }
   },
   "osler-crystal-fountain": {
     "name": "Crystal Fountain",
@@ -154,7 +163,11 @@
       },
       "discussionQuestion": "The iron is hidden here, but the building around it shows its iron openly. Which approach is more honest?"
     },
-    "teacherScript": "This stood at the very centre of the building, more than eight metres high. It looks as if glass alone is holding it up. In fact, iron bars run inside the glass. Now look up at the building, where the iron is in plain view. Ask the class: should a design show how it stands up?"
+    "teacherScript": "This stood at the very centre of the building, more than eight metres high. It looks as if glass alone is holding it up. In fact, iron bars run inside the glass. Now look up at the building, where the iron is in plain view. Ask the class: should a design show how it stands up?",
+    "details": {
+      "shafts": "Glass shafts with iron bars inside",
+      "bowl": "Cut glass"
+    }
   },
   "minton-centrepiece": {
     "name": "“Victoria pierced” centrepiece",
@@ -207,7 +220,11 @@
       "Mixed materials"
     ],
     "keyIdea": "New materials let one object be sculpture, painting and tableware at once. Does combining them add richness or confusion?",
-    "teacherScript": "First, notice that we have doubled its size. The real one is 71 centimetres high. It held fruit or sweets, but it was mostly there to be admired. The white figures look like marble, and the bowls are painted and gilded. Critics in 1851 argued about this mix. Ask the class: does it look like one design, or several?"
+    "teacherScript": "First, notice that we have doubled its size. The real one is 71 centimetres high. It held fruit or sweets, but it was mostly there to be admired. The white figures look like marble, and the bowls are painted and gilded. Critics in 1851 argued about this mix. Ask the class: does it look like one design, or several?",
+    "details": {
+      "bowl": "Painted and gilded bone china",
+      "figures": "Unglazed Parian figures"
+    }
   },
   "gueyton-casket": {
     "name": "Jewelled silver casket",
@@ -261,7 +278,11 @@
       "Miniature"
     ],
     "keyIdea": "This jewelled box is shaped like a building. When does borrowing a form from the past give meaning, and when is it only costume?",
-    "teacherScript": "This is the smallest object in the hall, and we have made it six times larger. The real one is only 16 centimetres high. Look at its shape: it is a tiny building. The museum bought it as a good example, but its buyers also criticised the form. Ask the class: can an object be a good lesson and a flawed design at the same time?"
+    "teacherScript": "This is the smallest object in the hall, and we have made it six times larger. The real one is only 16 centimetres high. Look at its shape: it is a tiny building. The museum bought it as a good example, but its buyers also criticised the form. Ask the class: can an object be a good lesson and a flawed design at the same time?",
+    "details": {
+      "roof": "Shaped like a building",
+      "jewels": "Rubies and half pearls"
+    }
   },
   "pugin-armoire": {
     "name": "Carved oak armoire",
@@ -314,6 +335,10 @@
       "Heraldic"
     ],
     "keyIdea": "Pugin wanted ornament to draw attention to how a thing is made, not to hide it. This idea points towards Arts and Crafts.",
-    "teacherScript": "Find the frame of the cabinet first, then look at where the decoration sits. It follows the frame, the doors and the hinges. Pugin believed ornament should grow out of construction. Compare it with the tablecloth, where the picture covers everything. Ask the class: which decoration has a reason to be there?"
+    "teacherScript": "Find the frame of the cabinet first, then look at where the decoration sits. It follows the frame, the doors and the hinges. Pugin believed ornament should grow out of construction. Compare it with the tablecloth, where the picture covers everything. Ask the class: which decoration has a reason to be there?",
+    "details": {
+      "brass": "Brass hinges and handles",
+      "oak": "Carved oak"
+    }
   }
 }

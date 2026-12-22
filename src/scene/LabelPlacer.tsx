@@ -2,8 +2,10 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
 import { type Camera, Vector3 } from 'three';
 import { useApp } from '../app/store.ts';
+import { exhibits } from '../content/content.ts';
 import type { BuildingPart, StopId } from '../content/schema.ts';
 import { liftOf, PART_ANCHORS } from './buildView.ts';
+import { onExhibit, type Vec3 } from './layout.ts';
 import { STOPS } from './stops.ts';
 
 const point = new Vector3();
@@ -24,6 +26,17 @@ const overlaps = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.t
 /** Room for the header above the part labels and the toolbar below them, in pixels. */
 const CLEAR_TOP = 110;
 const CLEAR_BOTTOM = 110;
+/** From the sides of the stage to the labels, in pixels. */
+const MARGIN = 32;
+
+/** The point in the hall that a line leads to: part of the building, or a detail of the current exhibit. */
+function anchorOf(id: string): Vec3 {
+  const { stop, apart } = useApp.getState();
+  const exhibit = exhibits.find((e) => e.id === stop);
+  if (exhibit) return onExhibit(exhibit.id, exhibit.displayScale, exhibit.details.find((d) => d.id === id)!.at);
+  const [x, y, z] = PART_ANCHORS[id as BuildingPart];
+  return [x, y + liftOf(id as BuildingPart, apart), z];
+}
 
 /** Moves the HTML labels with the camera. They are drawn over the canvas, so their text stays sharp. */
 export function LabelPlacer() {
@@ -39,6 +52,37 @@ export function LabelPlacer() {
 
     const caption = document.querySelector<HTMLElement>('.caption')?.getBoundingClientRect();
     const taken: Box[] = caption ? [caption] : [];
+
+    const parts = [...document.querySelectorAll<HTMLElement>('.part-labels p')].map((label) => {
+      const id = label.dataset.part!;
+      point.set(...anchorOf(id));
+      const end = onStage(camera, size);
+      // The building's labels make one column. Those of an exhibit stand on the side nearer to their point.
+      return { label, id, end, onRight: stop !== 'overview' && end.left > size.width / 2 };
+    });
+    for (const onRight of [false, true]) {
+      // Work up from the lowest label, and move each one clear of the label below it.
+      const column = parts.filter((p) => p.onRight === onRight).sort((a, b) => b.end.top - a.end.top);
+      let floor = Math.min(size.height - CLEAR_BOTTOM, onRight ? Infinity : (caption?.top ?? Infinity) - 8);
+      const heights = column.map((p) => p.label.offsetHeight + 8);
+      let above = heights.reduce((a, b) => a + b, 0);
+      column.forEach(({ label, id, end }, i) => {
+        const height = heights[i]!;
+        above -= height;
+        const top = Math.max(CLEAR_TOP + above, Math.min(end.top - height / 2, floor - height));
+        floor = top;
+        const width = label.offsetWidth;
+        const left = onRight ? size.width - width - MARGIN : MARGIN;
+        label.style.transform = `translate(${left}px, ${top}px)`;
+        taken.push({ left, right: left + width, top, bottom: top + height });
+        const line = document.querySelector(`.part-labels line[data-part="${id}"]`);
+        line?.setAttribute('x1', String(onRight ? left : left + width));
+        line?.setAttribute('y1', String(top + (height - 8) / 2));
+        line?.setAttribute('x2', String(end.left));
+        line?.setAttribute('y2', String(end.top));
+      });
+    }
+
     const hotspots = [...document.querySelectorAll<HTMLElement>('.hotspot')].map((label) => {
       const id = label.dataset.stop as StopId;
       const { target, exhibitRadius } = STOPS[id];
@@ -59,30 +103,6 @@ export function LabelPlacer() {
       taken.push(box);
       label.style.transform = `translate(${box.left}px, ${box.top}px)`;
     }
-
-    const parts = [...document.querySelectorAll<HTMLElement>('.part-labels p')].map((label) => {
-      const part = label.dataset.part as BuildingPart;
-      const [x, y, z] = PART_ANCHORS[part];
-      point.set(x, y + liftOf(part, useApp.getState().apart), z);
-      return { label, part, end: onStage(camera, size) };
-    });
-    // Work up from the lowest label, and move each one clear of the label below it.
-    parts.reverse();
-    let floor = size.height - CLEAR_BOTTOM;
-    const heights = parts.map((p) => p.label.offsetHeight + 8);
-    let above = heights.reduce((a, b) => a + b, 0);
-    parts.forEach(({ label, part, end }, i) => {
-      const height = heights[i]!;
-      above -= height;
-      const top = Math.max(CLEAR_TOP + above, Math.min(end.top - height / 2, floor - height));
-      floor = top;
-      label.style.transform = `translateY(${top}px)`;
-      const line = document.querySelector(`.part-labels line[data-part="${part}"]`);
-      line?.setAttribute('x1', String(label.offsetLeft + label.offsetWidth));
-      line?.setAttribute('y1', String(top + (height - 8) / 2));
-      line?.setAttribute('x2', String(end.left));
-      line?.setAttribute('y2', String(end.top));
-    });
   });
   return null;
 }

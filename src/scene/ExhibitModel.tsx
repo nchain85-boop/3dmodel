@@ -3,13 +3,10 @@ import { useThree } from '@react-three/fiber';
 import { Suspense, useEffect } from 'react';
 import { exhibits } from '../content/content.ts';
 import type { Exhibit } from '../content/schema.ts';
-import { EXHIBIT_POSITIONS, REACTIONS_POSITION, type Vec3 } from './layout.ts';
-import { Placeholder } from './placeholders.tsx';
+import { EXHIBIT_POSITIONS, facing, PLINTHS, REACTIONS_POSITION } from './layout.ts';
+import { Placeholder, Plinth } from './placeholders.tsx';
 
-/** Aisle exhibits face the nave. The fountain looks the same from every side. */
-const facing = ([x]: Vec3) => (x === 0 ? 0 : x > 0 ? -Math.PI / 2 : Math.PI / 2);
-
-function GlbModel({ file, scale }: { file: string; scale: number }) {
+function GlbModel({ file }: { file: string }) {
   // Plain GLB only: the compressed kind would fetch its decoder from another website.
   const { scene } = useGLTF(`./models/${file}`, false);
   const { gl, invalidate } = useThree();
@@ -20,21 +17,25 @@ function GlbModel({ file, scale }: { file: string; scale: number }) {
     gl.shadowMap.needsUpdate = true;
     invalidate();
   }, [scene, gl, invalidate]);
-  return <primitive object={scene} scale={scale} />;
+  return <primitive object={scene} />;
 }
 
 function ExhibitModel({ exhibit, selected }: { exhibit: Exhibit; selected: boolean }) {
   const { model, displayScale } = exhibit;
   const position = EXHIBIT_POSITIONS[exhibit.id];
+  const plinth = PLINTHS[exhibit.id];
   return (
     <group position={[...position]} rotation-y={facing(position)}>
-      {model.kind === 'glb' ? (
-        <Suspense fallback={null}>
-          <GlbModel file={model.file} scale={displayScale} />
-        </Suspense>
-      ) : (
-        <Placeholder shape={model.shape} scale={displayScale} selected={selected} />
-      )}
+      {plinth && <Plinth {...plinth} />}
+      <group position-y={plinth?.height ?? 0} scale={displayScale}>
+        {model.kind === 'glb' ? (
+          <Suspense fallback={null}>
+            <GlbModel file={model.file} />
+          </Suspense>
+        ) : (
+          <Placeholder shape={model.shape} selected={selected} />
+        )}
+      </group>
     </group>
   );
 }

@@ -48,7 +48,7 @@ function Turned({ profile, y = 0, sides = 24, main, ink, opacity }: Tones & { pr
   return <Ink geometry={geometry} color={main} ink={ink} position-y={y} opacity={opacity} angle={12} />;
 }
 
-function Plinth({ width, height, depth = width }: { width: number; height: number; depth?: number }) {
+export function Plinth({ width, height, depth }: { width: number; height: number; depth: number }) {
   const tones = { main: THEME.stand, ink: THEME.ink };
   return (
     <>
@@ -235,25 +235,17 @@ function ReadingStand(t: Tones) {
   );
 }
 
-const SHAPES: Record<PlaceholderShape, { draw: (tones: Tones) => ReactNode; plinth?: { width: number; height: number; depth?: number } }> = {
-  'steam-hammer': { draw: SteamHammer },
-  'hanging-cloth': { draw: HangingCloth },
-  'crystal-fountain': { draw: CrystalFountain },
-  centrepiece: { draw: Centrepiece, plinth: { width: 1, height: 0.95 } },
-  casket: { draw: Casket, plinth: { width: 1.3, height: 1, depth: 0.9 } },
-  armoire: { draw: Armoire, plinth: { width: 3.4, height: 0.2, depth: 1 } },
-  'reading-stand': { draw: ReadingStand },
+const SHAPES: Record<PlaceholderShape, (tones: Tones) => ReactNode> = {
+  'steam-hammer': SteamHammer,
+  'hanging-cloth': HangingCloth,
+  'crystal-fountain': CrystalFountain,
+  centrepiece: Centrepiece,
+  casket: Casket,
+  armoire: Armoire,
+  'reading-stand': ReadingStand,
 };
 
-export function Placeholder({ shape, scale = 1, selected }: { shape: PlaceholderShape; scale?: number; selected: boolean }) {
-  const { draw: Draw, plinth } = SHAPES[shape];
-  const tones = selected ? { main: THEME.selected, ink: THEME.selectedInk } : { main: THEME.object, ink: THEME.ink };
-  return (
-    <>
-      {plinth && <Plinth {...plinth} />}
-      <group position-y={plinth?.height ?? 0} scale={scale}>
-        <Draw {...tones} />
-      </group>
-    </>
-  );
+export function Placeholder({ shape, selected }: { shape: PlaceholderShape; selected: boolean }) {
+  const Draw = SHAPES[shape];
+  return <Draw {...(selected ? { main: THEME.selected, ink: THEME.selectedInk } : { main: THEME.object, ink: THEME.ink })} />;
 }

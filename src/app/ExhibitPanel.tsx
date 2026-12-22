@@ -12,21 +12,12 @@ function sizeText({ actualSizeCm: size }: Exhibit) {
   return words.replace('{width}', String(size.width)).replace('{height}', String(size.height));
 }
 
-export function ExhibitPanel({ exhibit }: { exhibit: Exhibit }) {
-  const { panel, setPanel } = useApp();
-  const { name, dateAndPlace, maker, keywords, keyIdea, expanded } = exhibitText[exhibit.id];
-  const isExpanded = panel === 'expanded';
+/** The text of one exhibit, also used where there is no 3D. */
+export function ExhibitBody({ exhibit, isExpanded }: { exhibit: Exhibit; isExpanded: boolean }) {
+  const { dateAndPlace, maker, keywords, keyIdea, expanded } = exhibitText[exhibit.id];
   const size = sizeText(exhibit);
-
   return (
-    <PanelFrame
-      title={name}
-      actions={
-        <button type="button" onClick={() => setPanel(isExpanded ? 'summary' : 'expanded')}>
-          {isExpanded ? ui.backToSummary : ui.readMore}
-        </button>
-      }
-    >
+    <>
       <dl className="facts">
         <div>
           <dt>{ui.panel.dateAndPlace}</dt>
@@ -67,6 +58,23 @@ export function ExhibitPanel({ exhibit }: { exhibit: Exhibit }) {
           </section>
         </>
       )}
+    </>
+  );
+}
+
+export function ExhibitPanel({ exhibit }: { exhibit: Exhibit }) {
+  const { panel, setPanel } = useApp();
+  const isExpanded = panel === 'expanded';
+  return (
+    <PanelFrame
+      title={exhibitText[exhibit.id].name}
+      actions={
+        <button type="button" onClick={() => setPanel(isExpanded ? 'summary' : 'expanded')}>
+          {isExpanded ? ui.backToSummary : ui.readMore}
+        </button>
+      }
+    >
+      <ExhibitBody exhibit={exhibit} isExpanded={isExpanded} />
     </PanelFrame>
   );
 }

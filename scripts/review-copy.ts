@@ -32,6 +32,7 @@ for (const { id } of (input.exhibits as Exhibit[]).toSorted((a, b) => a.order - 
   const e = exhibits[id]!;
   line(`## ${e.name}`, '', `${e.dateAndPlace}. ${e.maker}`);
   line(`**${ui.panel.keywords}.** ${e.keywords?.join(', ')}`, '', `**${ui.panel.keyIdea}.** ${e.keyIdea}`);
+  line(`**Labels on the model.** ${Object.values(e.details).join('; ')}`);
   for (const [key, fact] of Object.entries(e.expanded ?? {}))
     if (typeof fact === 'string') line(`**${ui.panel[key]}.** ${fact}`);
     else line(`**${ui.panel[key]}.** ${fact.text}`, '', evidence(fact));

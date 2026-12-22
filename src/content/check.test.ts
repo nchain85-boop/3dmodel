@@ -64,6 +64,12 @@ describe('checkContent', () => {
     expect(checkContent(input)).toEqual(['text/en/ui.json: build.parts.ribs: unknown source "nowhere"']);
   });
 
+  it('reports a labelled point without words', () => {
+    const input = shipped();
+    delete ((input.text.en!.exhibits as Record<string, Entry>)['walmsley-tablecloth']!.details as Entry).borders;
+    expect(checkContent(input)).toContain('text/en/exhibits.json: walmsley-tablecloth.details.borders is missing');
+  });
+
   it('reports two exhibits with the same place in the route', () => {
     const input = shipped();
     (input.exhibits as Entry[])[1]!.order = 1;

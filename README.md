@@ -16,6 +16,7 @@ npm run dev        # work on it
 npm test           # quick tests
 npm run build      # check the content, then build into dist/
 npm run test:e2e   # browser tests, after a build
+npm run review-copy  # write all the text to review-copy.md for a teacher to correct
 ```
 
 Every push to `main` tests, builds and publishes the page.
@@ -61,3 +62,4 @@ The build stops with a message if a reaction has no source, or if wording is mis
 
 1. Put the GLB file in `public/models/`. It should stand on y = 0, face +z and use metres.
 2. In `src/data/exhibits.json`, change that exhibit's `model` to `{ "kind": "glb", "file": "name.glb" }`.
+3. Move the points in that exhibit's `details`, so that its labels meet the new model.

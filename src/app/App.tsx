@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { exhibits, exhibitText, hasPanel, openableExhibit, stopLabel, ui } from '../content/content.ts';
 import { BuildPanel } from './BuildPanel.tsx';
-import { ExhibitPanel } from './ExhibitPanel.tsx';
+import { ExhibitBody, ExhibitPanel } from './ExhibitPanel.tsx';
 import { Hotspots } from './Hotspots.tsx';
 import { ReactionsPanel } from './ReactionsPanel.tsx';
 import { PartLabels } from './PartLabels.tsx';
@@ -37,12 +37,10 @@ function PlainList() {
       <main className="plain">
         <p>{ui.noWebgl}</p>
         <ol>
-          {exhibits.map(({ id }) => (
-            <li key={id}>
-              <h2>{exhibitText[id].name}</h2>
-              <p>{exhibitText[id].maker}</p>
-              <p>{exhibitText[id].dateAndPlace}</p>
-              <p>{exhibitText[id].keyIdea}</p>
+          {exhibits.map((exhibit) => (
+            <li key={exhibit.id}>
+              <h2>{exhibitText[exhibit.id].name}</h2>
+              <ExhibitBody exhibit={exhibit} isExpanded />
             </li>
           ))}
         </ol>
