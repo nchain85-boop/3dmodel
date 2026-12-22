@@ -1,6 +1,6 @@
 # Carved models
 
-Each exhibit except the armoire (see `scripts/armoire`) has a script here that models it in Blender, bakes its shading and writes two files to `public/models/<name>`: the model itself, and a light one for the view across the hall.
+Each exhibit has a script here that models it in Blender, bakes its shading and writes two files to `public/models/<name>`: the model itself, and a light one for the view across the hall.
 
     python3 -m venv v && v/bin/pip install bpy numpy pillow scipy scikit-image
     PYTHON=v/bin/python sh scripts/models/make.sh casket

@@ -8,7 +8,6 @@ import {
   Vector2,
 } from 'three';
 import type { Exhibit } from '../content/schema.ts';
-import { Armoire } from './Armoire.tsx';
 import { Ink } from './Ink.tsx';
 import { THEME } from './theme.ts';
 
@@ -175,6 +174,20 @@ function Centrepiece(t: Tones) {
   );
 }
 
+/** Four doors between shafts, under a cresting with five shields. */
+function Armoire(t: Tones) {
+  return (
+    <>
+      <Block {...t} size={[2.96, 1.9, 0.5]} at={[0, 1.18, -0.05]} />
+      <Block {...t} size={[3.08, 0.08, 0.6]} at={[0, 2.17, -0.03]} />
+      <Block {...t} size={[2.9, 0.16, 0.03]} at={[0, 2.3, 0.23]} />
+      {[-1.43, -0.8, 0.8, 1.43].map((x) => (
+        <Drum key={x} {...t} top={0.045} bottom={0.05} height={2.1} sides={8} at={[x, 1.05, 0.245]} />
+      ))}
+    </>
+  );
+}
+
 function Casket(t: Tones) {
   return (
     <>
@@ -214,17 +227,17 @@ function ReadingStand(t: Tones) {
   );
 }
 
-const SHAPES: Record<Exclude<PlaceholderShape, 'armoire'>, (tones: Tones) => ReactNode> = {
+const SHAPES: Record<PlaceholderShape, (tones: Tones) => ReactNode> = {
   'steam-hammer': SteamHammer,
   'hanging-cloth': HangingCloth,
   'crystal-fountain': CrystalFountain,
   centrepiece: Centrepiece,
   casket: Casket,
+  armoire: Armoire,
   'reading-stand': ReadingStand,
 };
 
 export function Placeholder({ shape, selected }: { shape: PlaceholderShape; selected: boolean }) {
-  if (shape === 'armoire') return <Armoire selected={selected} />;
   const Draw = SHAPES[shape];
   return <Draw {...(selected ? { main: THEME.selected, ink: THEME.selectedInk } : { main: THEME.object, ink: THEME.ink })} />;
 }

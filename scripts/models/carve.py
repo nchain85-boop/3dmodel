@@ -188,7 +188,9 @@ def export_far(objects, path, budget=7000, keep={}):
             color = np.array(image.pixels[:], np.float32).reshape(-1, 4)[:, :3].mean(0) ** 2.2 * color
         c.data.materials[0] = material(o.name + "-far", color, 0 if old["Metallic"].links else old["Metallic"].default_value, old["Roughness"].default_value, alpha=old["Alpha"].default_value)
         if o.name in keep:
-            image.scale(keep[o.name], round(keep[o.name] * image.size[1] / image.size[0]))
+            for n in o.data.materials[0].node_tree.nodes:
+                if n.type == "TEX_IMAGE":
+                    n.image.scale(keep[o.name], round(keep[o.name] * n.image.size[1] / n.image.size[0]))
             c.data.materials[0] = o.data.materials[0]
         while o.name not in keep and c.data.uv_layers:
             c.data.uv_layers.remove(c.data.uv_layers[0])

@@ -25,7 +25,7 @@ function ExhibitModel({ exhibit, selected }: { exhibit: Exhibit; selected: boole
   const { model, displayScale } = exhibit;
   const position = EXHIBIT_POSITIONS[exhibit.id];
   const plinth = PLINTHS[exhibit.id];
-  const detailed = model.kind === 'glb' || model.shape === 'armoire' || Boolean(model.carved);
+  const detailed = model.kind === 'glb' || Boolean(model.carved);
   return (
     <group position={[...position]} rotation-y={facing(position)}>
       {plinth && <Plinth {...plinth} selected={selected && detailed} />}

@@ -165,7 +165,8 @@
     "displayScale": 1,
     "model": {
       "kind": "placeholder",
-      "shape": "armoire"
+      "shape": "armoire",
+      "carved": "armoire"
     },
     "sourceIds": [
       "vam-25-1852"
@@ -173,15 +174,15 @@
     "details": [
       {
         "id": "brass",
-        "at": [1.2, 1.64, 0.27]
+        "at": [1.32, 1.84, 0.24]
       },
       {
         "id": "oak",
-        "at": [-1.1, 1.35, 0.22]
+        "at": [-1.09, 1.25, 0.22]
       },
       {
         "id": "shields",
-        "at": [-0.6, 2.3, 0.33]
+        "at": [-0.81, 2.3, 0.26]
       }
     ]
   }
