@@ -8,7 +8,7 @@ import {
   Vector2,
 } from 'three';
 import type { Exhibit } from '../content/schema.ts';
-import { armoireParts } from './armoire.ts';
+import { Armoire } from './Armoire.tsx';
 import { Ink } from './Ink.tsx';
 import { THEME } from './theme.ts';
 
@@ -190,20 +190,6 @@ function Casket(t: Tones) {
       {[-1, 0, 1].map((x) => (
         <Drum key={x} {...t} color={THEME.capital} top={0.009} bottom={0.009} height={0.006} sides={10} at={[x * 0.05, 0.06, 0.048]} turn={[Math.PI / 2, 0, 0]} />
       ))}
-    </>
-  );
-}
-
-/** A detailed model keeps its own colours. Its plinth shows that it is selected. */
-function Armoire() {
-  const { oak, carving, brass, lining, shield } = armoireParts();
-  return (
-    <>
-      <Ink geometry={oak} color={THEME.oak} angle={62} />
-      <Ink geometry={carving} color={THEME.carving} angle={62} inkOpacity={0.35} />
-      <Ink geometry={brass} color={THEME.brass} angle={62} inkOpacity={0.35} />
-      <Ink geometry={lining} color={THEME.lining} />
-      <Ink geometry={shield} color={THEME.paper} />
     </>
   );
 }

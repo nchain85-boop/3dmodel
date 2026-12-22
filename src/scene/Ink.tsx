@@ -11,10 +11,12 @@ type InkProps = Omit<ThreeElements['mesh'], 'geometry'> & {
   opacity?: number;
   /** Edges are drawn where faces meet at more than this angle, in degrees. */
   angle?: number;
+  /** Anything else about the surface, such as a texture. */
+  finish?: ThreeElements['meshStandardMaterial'];
 };
 
 /** A solid with its edges drawn in ink, like a coloured engraving. */
-export function Ink({ geometry, color, ink = THEME.ink, inkOpacity = 0.6, opacity = 1, angle = 30, ...mesh }: InkProps) {
+export function Ink({ geometry, color, ink = THEME.ink, inkOpacity = 0.6, opacity = 1, angle = 30, finish, ...mesh }: InkProps) {
   const edges = useMemo(() => new EdgesGeometry(geometry, angle), [geometry, angle]);
   useEffect(() => () => edges.dispose(), [edges]);
   const seeThrough = opacity < 1;
@@ -26,10 +28,13 @@ export function Ink({ geometry, color, ink = THEME.ink, inkOpacity = 0.6, opacit
         transparent={seeThrough}
         opacity={opacity}
         depthWrite={!seeThrough}
+        {...finish}
       />
-      <lineSegments geometry={edges}>
-        <lineBasicMaterial color={ink} transparent opacity={inkOpacity} />
-      </lineSegments>
+      {edges.attributes.position!.count > 0 && (
+        <lineSegments geometry={edges}>
+          <lineBasicMaterial color={ink} transparent opacity={inkOpacity} />
+        </lineSegments>
+      )}
     </mesh>
   );
 }

@@ -1,11 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { STOP_IDS } from '../content/schema.ts';
-import { insideHall, type Vec3 } from './layout.ts';
+import { STOP_IDS, type StopId } from '../content/schema.ts';
+import { insideHall, PLINTHS, type Vec3 } from './layout.ts';
 import { cameraAt, pathPoint, STOPS } from './stops.ts';
 
 const distance = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** The overview looks at the hall itself, so only the other stops have something to bump into. */
 const solid = STOP_IDS.filter((id) => id !== 'overview');
+
+/** True when a point is clear of an exhibit. The armoire is wide and flat, so a box fits it better than a ball. */
+function clearOf(p: Vec3, id: StopId) {
+  const { target, exhibitRadius } = STOPS[id];
+  if (id !== 'pugin-armoire') return distance(p, target) > exhibitRadius;
+  const { width, height, depth } = PLINTHS[id]!;
+  const room = 0.3;
+  return Math.abs(p[0] - target[0]) > depth / 2 + room || Math.abs(p[2] - target[2]) > width / 2 + room || p[1] > height + 2.45 + room;
+}
 
 it('has the eight stops in teaching order', () => {
   expect(Object.keys(STOPS)).toEqual([...STOP_IDS]);
@@ -23,7 +32,7 @@ describe.each(STOP_IDS)('%s', (id) => {
           const where = `azimuth ${a}, polar ${polar.toFixed(2)}, distance ${d}: ${p.map((n) => n.toFixed(1))}`;
           expect(insideHall(p, 0.3), where).toBe(true);
           for (const other of solid)
-            expect(distance(p, STOPS[other].target), `${where} near ${other}`).toBeGreaterThan(STOPS[other].exhibitRadius);
+            expect(clearOf(p, other), `${where} near ${other}`).toBe(true);
         }
   });
 
@@ -34,7 +43,7 @@ describe.each(STOP_IDS)('%s', (id) => {
       const p = pathPoint(from, to, i / 60);
       const where = p.map((n) => n.toFixed(1)).join();
       expect(insideHall(p, 0.3), where).toBe(true);
-      for (const e of solid) expect(distance(p, STOPS[e].target), `${where} near ${e}`).toBeGreaterThan(STOPS[e].exhibitRadius);
+      for (const e of solid) expect(clearOf(p, e), `${where} near ${e}`).toBe(true);
     }
   });
 });
