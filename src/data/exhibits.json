@@ -44,7 +44,8 @@
     "displayScale": 1,
     "model": {
       "kind": "placeholder",
-      "shape": "hanging-cloth"
+      "shape": "hanging-cloth",
+      "carved": "cloth"
     },
     "sourceIds": [
       "vam-t73-1972"
@@ -52,11 +53,11 @@
     "details": [
       {
         "id": "building",
-        "at": [0.3, 1.95, 0.08]
+        "at": [0.1, 1.45, 0.05]
       },
       {
         "id": "borders",
-        "at": [-1.05, 2.2, 0.03]
+        "at": [-0.95, 1.92, 0.05]
       }
     ]
   },

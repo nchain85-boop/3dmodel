@@ -53,7 +53,7 @@ export const STOPS: Record<StopId, Stop> = {
     distanceMax: 24,
   },
   'nasmyth-steam-hammer': { ...aisleStop(at('nasmyth-steam-hammer'), 2.55, 2.9, 7), distanceMin: 3.4 },
-  'walmsley-tablecloth': aisleStop(at('walmsley-tablecloth'), 2.2, 1.6, 6),
+  'walmsley-tablecloth': { ...aisleStop(at('walmsley-tablecloth'), 1.75, 1.6, 5.4), distanceMin: 1.5 },
   'osler-crystal-fountain': {
     target: [0, 4.4, TRANSEPT_Z],
     exhibitRadius: 5,

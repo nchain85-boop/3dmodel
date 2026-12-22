@@ -40,6 +40,7 @@ export const REACTIONS_POSITION: Vec3 = [AISLE_X, 0, -7.5 * BAY];
 /** Small exhibits stand on a plinth to be seen, and large ones on a low stand that shows which is selected. */
 export const PLINTHS: Partial<Record<ExhibitId, { width: number; height: number; depth: number }>> = {
   'nasmyth-steam-hammer': { width: 4.7, height: 0.3, depth: 2.1 },
+  'walmsley-tablecloth': { width: 3.5, height: 0.2, depth: 1.4 },
   'minton-centrepiece': { width: 1, height: 0.95, depth: 1 },
   'gueyton-casket': { width: 1.3, height: 1, depth: 0.9 },
   'pugin-armoire': { width: 3.4, height: 0.2, depth: 1 },

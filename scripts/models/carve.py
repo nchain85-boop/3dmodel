@@ -172,8 +172,9 @@ def export(objects, path, scale=1.0):
     say("saved", path)
 
 
-def export_far(objects, path, budget=7000):
-    """The same model for the far side of the hall: few faces, plain colours, no pictures. Call it after export."""
+def export_far(objects, path, budget=7000, keep={}):
+    """The same model for the far side of the hall: few faces and plain colours. Call it after export.
+    `keep` names the objects that keep their picture, and how many dots wide it may be."""
     total = sum(triangles(o) for o in objects)
     copies = []
     for o in objects:
@@ -186,7 +187,10 @@ def export_far(objects, path, budget=7000):
             image = next(n.image for n in o.data.materials[0].node_tree.nodes if n.type == "TEX_IMAGE" and n.image.colorspace_settings.name != "Non-Color")
             color = np.array(image.pixels[:], np.float32).reshape(-1, 4)[:, :3].mean(0) ** 2.2 * color
         c.data.materials[0] = material(o.name + "-far", color, 0 if old["Metallic"].links else old["Metallic"].default_value, old["Roughness"].default_value, alpha=old["Alpha"].default_value)
-        while c.data.uv_layers:
+        if o.name in keep:
+            image.scale(keep[o.name], round(keep[o.name] * image.size[1] / image.size[0]))
+            c.data.materials[0] = o.data.materials[0]
+        while o.name not in keep and c.data.uv_layers:
             c.data.uv_layers.remove(c.data.uv_layers[0])
         share = max(120, budget * triangles(o) / total)
         if triangles(c) > share:

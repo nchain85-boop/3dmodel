@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STOP_IDS, type StopId } from '../content/schema.ts';
+import { type ExhibitId, STOP_IDS, type StopId } from '../content/schema.ts';
 import { insideHall, PLINTHS, type Vec3 } from './layout.ts';
 import { cameraAt, pathPoint, STOPS } from './stops.ts';
 
@@ -7,13 +7,17 @@ const distance = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2]
 /** The overview looks at the hall itself, so only the other stops have something to bump into. */
 const solid = STOP_IDS.filter((id) => id !== 'overview');
 
-/** True when a point is clear of an exhibit. The armoire is wide and flat, so a box fits it better than a ball. */
+/** Wide, flat exhibits, with their height above the plinth. A box fits them better than a ball. */
+const FLAT: Partial<Record<StopId, number>> = { 'pugin-armoire': 2.45, 'walmsley-tablecloth': 2.87 };
+
+/** True when a point is clear of an exhibit. */
 function clearOf(p: Vec3, id: StopId) {
   const { target, exhibitRadius } = STOPS[id];
-  if (id !== 'pugin-armoire') return distance(p, target) > exhibitRadius;
-  const { width, height, depth } = PLINTHS[id]!;
+  const tall = FLAT[id];
+  if (tall === undefined) return distance(p, target) > exhibitRadius;
+  const { width, height, depth } = PLINTHS[id as ExhibitId]!;
   const room = 0.3;
-  return Math.abs(p[0] - target[0]) > depth / 2 + room || Math.abs(p[2] - target[2]) > width / 2 + room || p[1] > height + 2.45 + room;
+  return Math.abs(p[0] - target[0]) > depth / 2 + room || Math.abs(p[2] - target[2]) > width / 2 + room || p[1] > height + tall + room;
 }
 
 it('has the eight stops in teaching order', () => {

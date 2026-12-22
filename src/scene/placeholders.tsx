@@ -141,12 +141,12 @@ function HangingCloth(t: Tones) {
     <>
       {[-1, 1].map((side) => (
         <group key={side}>
-          <Drum {...wood} top={0.05} bottom={0.06} height={3.3} sides={10} at={[side * 1.45, 1.65, 0]} />
-          <Block {...wood} size={[0.12, 0.12, 0.9]} at={[side * 1.45, 0.06, 0]} />
+          <Drum {...wood} top={0.05} bottom={0.06} height={2.7} sides={10} at={[side * 1.42, 1.35, 0]} />
+          <Block {...wood} size={[0.12, 0.12, 0.9]} at={[side * 1.42, 0.06, 0]} />
         </group>
       ))}
-      <Drum {...wood} top={0.05} bottom={0.05} height={3.1} sides={10} at={[0, 3.2, 0]} turn={[0, 0, Math.PI / 2]} />
-      <group position={[0, 2.12, 0]}>
+      <Drum {...wood} top={0.05} bottom={0.05} height={3.2} sides={10} at={[0, 2.6, 0]} turn={[0, 0, Math.PI / 2]} />
+      <group position={[0, 1.52, 0]}>
         <Block {...t} size={[2.42, 2.01, 0.04]} />
         <Block {...t} color={THEME.paper} size={[1.75, 1.34, 0.01]} at={[0, 0, raised(0)]} />
         <Block {...t} size={[1.62, 1.21, 0.01]} at={[0, 0, raised(1)]} />
