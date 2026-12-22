@@ -49,7 +49,8 @@ The scripts are the `teacherScript` entries in `src/text/en/exhibits.json`, and 
 | What | Where |
 | --- | --- |
 | Exhibits, their order and models | `src/data/exhibits.json` |
-| Reactions: type, date, source, status | `src/data/reactions.json` |
+| Reactions: quotation, type, date, source, status | `src/data/reactions.json` |
+| Summaries and teaching notes for reactions | `src/text/en/reactions.json` |
 | Sources | `src/data/sources.json` |
 | Timeline dates | `src/data/timeline.json` |
 | All wording, in English | `src/text/en/` |

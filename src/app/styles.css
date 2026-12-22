@@ -88,6 +88,21 @@ nav .reset:hover { background: var(--ink-soft); }
 
 .translation-note { position: absolute; top: 5.4rem; left: 0; padding: 0.3rem 1.2rem 0.3rem 2rem; background: var(--ink); color: var(--paper); font-size: 1rem; }
 
+.sections, .themes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+.sections button { flex: 1; }
+.sections button, .themes button { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.themes { display: grid; grid-template-columns: 1fr 1fr; }
+.themes button { min-height: 2.2rem; padding: 0.2rem 0.4rem; }
+.sections button:hover, .themes button:hover { background: var(--paper-deep); }
+.sections button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.sections button[aria-pressed='true']:focus-visible { outline-color: var(--paper); }
+.themes button[aria-pressed='true'] { background: var(--paper-deep); box-shadow: inset 0 0 0 0.12rem var(--ink); font-weight: 600; }
+.reaction { margin-top: 1.1rem; }
+.reaction + .reaction { padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.reaction blockquote { font: 1.5rem/1.25 'IM Fell Double Pica', 'Noto Serif SC', Georgia, serif; }
+.who { margin-top: 0.4rem; font-weight: 600; }
+.teaching-note { margin-top: 0.6rem; padding: 0.6rem 0.9rem; background: var(--paper-deep); }
+
 .part-labels, .part-labels svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .part-labels line { stroke: var(--ink); stroke-width: 1.5; }
 .part-labels p { position: absolute; top: 0; left: 2rem; padding: 0.35rem 0.8rem; background: var(--paper); border-left: 0.25rem solid var(--rule); }

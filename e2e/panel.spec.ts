@@ -42,7 +42,7 @@ test.beforeEach(async ({ page }) => {
 test('nothing covers the tablecloth before or after it is opened', async ({ page }, info) => {
   await page.getByRole('navigation').getByRole('button', { name: '2 Textiles' }).click();
   await settled(page);
-  await expectClear(page, [page.locator('header'), page.locator('.help'), page.locator('.caption'), page.locator('nav'), page.locator('.hotspot[data-exhibit=walmsley-tablecloth]')]);
+  await expectClear(page, [page.locator('header'), page.locator('.help'), page.locator('.caption'), page.locator('nav'), page.locator('.hotspot[data-stop=walmsley-tablecloth]')]);
   await page.screenshot({ path: `test-results/panel/${info.project.name}-closed.png` });
 
   await page.getByRole('button', { name: 'Read about this exhibit' }).click();
@@ -71,10 +71,10 @@ test('every statement in the expanded view shows a status and a source link', as
 test('the label in the hall opens the exhibit from another stop', async ({ page }) => {
   await page.getByRole('navigation').getByRole('button', { name: '3 Glass' }).click();
   await settled(page);
-  await page.locator('.hotspot[data-exhibit=walmsley-tablecloth]').click();
+  await page.locator('.hotspot[data-stop=walmsley-tablecloth]').click();
   await expect(panel(page).getByRole('heading', { level: 2 })).toHaveText(/tablecloth/i);
   await settled(page);
-  await expect(page.locator('.hotspot[data-exhibit=walmsley-tablecloth]')).toHaveCount(0);
+  await expect(page.locator('.hotspot[data-stop=walmsley-tablecloth]')).toHaveCount(0);
 });
 
 test('opens and closes from the keyboard', async ({ page }) => {

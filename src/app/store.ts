@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { openableExhibit } from '../content/content.ts';
+import { hasPanel } from '../content/content.ts';
 import { type BuildingPart, STOP_IDS, type StopId } from '../content/schema.ts';
 
 export type Mode = 'student' | 'teacher';
@@ -69,7 +69,7 @@ export const useApp = create<AppState>()((set, get) => ({
     set((s) => {
       if (s.screen === 'hall' && s.stop === stop) return s;
       // In teacher mode each explanation opens by itself.
-      const panel = s.mode === 'teacher' && openableExhibit(stop) ? 'summary' : 'closed';
+      const panel = s.mode === 'teacher' && stop !== 'overview' && hasPanel(stop) ? 'summary' : 'closed';
       return { screen: 'hall', stop, panel, ...WHOLE };
     }),
   open: (stop) => set({ screen: 'hall', stop, panel: 'summary', ...WHOLE }),

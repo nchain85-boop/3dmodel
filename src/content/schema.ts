@@ -54,10 +54,13 @@ export const timelineSchema = z.strictObject({
   influences: z.array(z.string()),
 });
 
+export const REACTION_SECTIONS = ['voices-of-1851', 'later-responses'] as const;
+export const THEMES = ['praise-for-industry', 'excessive-ornament', 'machine-versus-craft', 'designers-responsibility'] as const;
+
 export const reactionSchema = z.strictObject({
   id: z.string().min(1),
-  section: z.enum(['voices-of-1851', 'later-responses']),
-  theme: z.enum(['praise-for-industry', 'excessive-ornament', 'machine-versus-craft', 'designers-responsibility']),
+  section: z.enum(REACTION_SECTIONS),
+  theme: z.enum(THEMES),
   type: z.enum(['direct-quote', 'translation', 'modern-teaching-summary']),
   /** Only the original words of a quotation. Summaries and translations live in src/text. */
   text: z.string().min(1).nullable(),

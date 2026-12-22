@@ -2,9 +2,8 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
 import { type Camera, Vector3 } from 'three';
 import { useApp } from '../app/store.ts';
-import type { BuildingPart, ExhibitId } from '../content/schema.ts';
+import type { BuildingPart, StopId } from '../content/schema.ts';
 import { liftOf, PART_ANCHORS } from './buildView.ts';
-import { EXHIBIT_POSITIONS } from './layout.ts';
 import { STOPS } from './stops.ts';
 
 const point = new Vector3();
@@ -41,9 +40,9 @@ export function LabelPlacer() {
     const caption = document.querySelector<HTMLElement>('.caption')?.getBoundingClientRect();
     const taken: Box[] = caption ? [caption] : [];
     const hotspots = [...document.querySelectorAll<HTMLElement>('.hotspot')].map((label) => {
-      const id = label.dataset.exhibit as ExhibitId;
-      const [x, , z] = EXHIBIT_POSITIONS[id];
-      point.set(x, STOPS[id].target[1] + STOPS[id].exhibitRadius, z);
+      const id = label.dataset.stop as StopId;
+      const { target, exhibitRadius } = STOPS[id];
+      point.set(target[0], target[1] + exhibitRadius, target[2]);
       return { label, distance: camera.position.distanceTo(point), ...onStage(camera, size) };
     });
     // The nearest exhibit keeps its place. A label that would overlap another moves up.

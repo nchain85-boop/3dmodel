@@ -16,7 +16,7 @@ it('opens an exhibit panel from its address', () => {
 it('opens only panels that exist', () => {
   expect(fromHash('#/great-exhibition/student/overview/read').panel).toBe('summary');
   expect(fromHash('#/great-exhibition/student/overview/more').panel).toBe('closed');
-  expect(fromHash('#/great-exhibition/student/reactions/read').panel).toBe('closed');
+  expect(fromHash('#/great-exhibition/student/reactions/read').panel).toBe('summary');
 });
 
 it.each(['', '#/', '#/nowhere', '#/great-exhibition/student/unknown', '#/great-exhibition/student/'])(

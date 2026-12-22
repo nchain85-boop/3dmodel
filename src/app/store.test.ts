@@ -56,8 +56,8 @@ it('follows the teaching route and stops at both ends', () => {
   expect(visited).toEqual([
     'overview closed',
     ...STOP_IDS.slice(1, 7).map((id) => `${id} summary`),
-    'reactions closed',
-    'reactions closed',
+    'reactions summary',
+    'reactions summary',
   ]);
 });
 

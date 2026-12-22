@@ -122,7 +122,9 @@ export function checkContent(input: ContentInput): string[] {
       if (!r.person || !r.date) problems.push(`${where}: a direct quote needs a person and a date`);
       if (!r.page && !link) problems.push(`${where}: a direct quote needs a page or link`);
       if (r.status === 'verified' && !r.page) problems.push(`${where}: a verified quote needs a page`);
-    } else if (!enReactions[r.id]) problems.push(`text/en/reactions.json: ${r.id} is missing`);
+    }
+    // The words of a summary, or the teaching note beside a quotation.
+    if (!enReactions[r.id]) problems.push(`text/en/reactions.json: ${r.id} is missing`);
     if (r.type === 'translation' && !reactions.some((o) => o.id === r.translationOf && o.type === 'direct-quote'))
       problems.push(`${where}: a translation must point to the original quotation`);
     if (r.status === 'to-be-checked' && !(r.checkNote && notes[r.checkNote]))

@@ -3,6 +3,7 @@ import { exhibits, exhibitText, hasPanel, openableExhibit, stopLabel, ui } from 
 import { BuildPanel } from './BuildPanel.tsx';
 import { ExhibitPanel } from './ExhibitPanel.tsx';
 import { Hotspots } from './Hotspots.tsx';
+import { ReactionsPanel } from './ReactionsPanel.tsx';
 import { PartLabels } from './PartLabels.tsx';
 import { useApp } from './store.ts';
 import { TeacherBar } from './TeacherBar.tsx';
@@ -61,7 +62,7 @@ function Caption() {
       {stop === 'overview' && <p className="note">{ui.simplified}</p>}
       {hasPanel(stop) && (
         <button type="button" id="open-panel" onClick={() => setPanel('summary')}>
-          {stop === 'overview' ? ui.build.open : ui.readAbout}
+          {stop === 'overview' ? ui.build.open : stop === 'reactions' ? ui.reactions.open : ui.readAbout}
         </button>
       )}
     </section>
@@ -126,7 +127,9 @@ function HallScreen() {
       <TopRight />
       <output id="fps" />
       {ui.translationNote && <p className="translation-note">{ui.translationNote}</p>}
-      {isOpen && (exhibit ? <ExhibitPanel exhibit={exhibit} /> : <BuildPanel />)}
+      {isOpen && exhibit && <ExhibitPanel exhibit={exhibit} />}
+      {isOpen && stop === 'overview' && <BuildPanel />}
+      {isOpen && stop === 'reactions' && <ReactionsPanel />}
       {mode === 'teacher' && <TeacherBar />}
       <Toolbar />
     </div>

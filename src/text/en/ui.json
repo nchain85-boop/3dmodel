@@ -15,10 +15,10 @@
   "loading": "Building the hall",
   "framesPerSecond": "frames per second",
   "checkNotes": {
-    "original-catalogue": "Matches the V&A page, but not yet the original catalogue",
-    "exact-page": "Exact page",
-    "original-date": "When he first wrote it",
-    "punctuation-and-page": "Punctuation and page"
+    "original-catalogue": "matches the V&A page, but not yet the original catalogue",
+    "exact-page": "exact page",
+    "original-date": "when he first wrote it",
+    "punctuation-and-page": "this source prints the sentence in capitals, and the page is not confirmed"
   },
   "categories": {
     "machinery": "Machinery",
@@ -35,7 +35,7 @@
     },
     "reactions": {
       "name": "Reading stand",
-      "detail": "What people said about the Exhibition"
+      "detail": "What people wrote about the Exhibition and its design"
     }
   },
   "readAbout": "Read about this exhibit",
@@ -134,6 +134,32 @@
   "showScript": "Show script (S)",
   "scripts": {
     "overview": "Welcome to the Great Exhibition, London, 1851. More than six million visits were made here in five and a half months. Look at the building before the objects. It is made of iron, timber and glass, in parts that repeat. Choose “See how it was built” to pull it apart. Ask the class: what does this building say about the people who made it?",
-    "reactions": "We have now seen six objects, from a plain machine to a richly carved cabinet. Ask the class to choose the one they would praise and the one they would criticise, and to give a reason for each. Then ask who should decide what good design is: the maker, the buyer, the critic or the machine."
+    "reactions": "We have seen six objects, from a plain machine to a richly carved cabinet. Now read what people wrote. Some admired the skill of industry. Others worried about what machines did to work and to design. Ask the class to pick one sentence they agree with and one they would argue against. Then open “Later responses” and ask: what changed?"
+  },
+  "reactions": {
+    "open": "Read the reactions",
+    "title": "What people wrote",
+    "page": "p. {page}",
+    "pages": "pp. {page}",
+    "themeLabel": "Themes",
+    "sections": {
+      "voices-of-1851": "Voices of 1851",
+      "later-responses": "Later responses"
+    },
+    "about": {
+      "voices-of-1851": "The debate around the Exhibition. Not every text is from 1851, so check the dates.",
+      "later-responses": "How later designers answered the debate."
+    },
+    "themes": {
+      "praise-for-industry": "Praise for industry",
+      "excessive-ornament": "Excessive ornament",
+      "machine-versus-craft": "Machine versus craft",
+      "designers-responsibility": "Designer's responsibility"
+    },
+    "types": {
+      "direct-quote": "Direct quote",
+      "translation": "Translation",
+      "modern-teaching-summary": "Modern teaching summary"
+    }
   }
 }
