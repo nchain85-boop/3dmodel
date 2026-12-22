@@ -1,24 +1,23 @@
 import { hasPanel, openableExhibit } from '../content/content.ts';
 import { STOP_IDS, type StopId } from '../content/schema.ts';
-import { type Panel, type Place, useApp } from './store.ts';
+import { type Mode, type Panel, type Place, useApp } from './store.ts';
 
-const HALL = '#/great-exhibition/student/';
+const ADDRESS = /^#\/great-exhibition\/(student|teacher)\/([^/]+)(?:\/(\w+))?$/;
 const PANEL_WORDS: Record<Panel, string> = { closed: '', summary: '/read', expanded: '/more' };
 
-export function toHash({ screen, stop, panel }: Place): string {
-  return screen === 'timeline' ? '#/' : `${HALL}${stop}${PANEL_WORDS[panel]}`;
+export function toHash({ screen, mode, stop, panel }: Place): string {
+  return screen === 'timeline' ? '#/' : `#/great-exhibition/${mode}/${stop}${PANEL_WORDS[panel]}`;
 }
 
 /** Anything that is not a known address leads to the timeline. */
 export function fromHash(hash: string): Place {
-  const timeline: Place = { screen: 'timeline', stop: 'overview', panel: 'closed' };
-  if (!hash.startsWith(HALL)) return timeline;
-  const [id, word] = hash.slice(HALL.length).split('/');
+  const timeline: Place = { screen: 'timeline', mode: 'student', stop: 'overview', panel: 'closed' };
+  const [, mode, id, word] = ADDRESS.exec(hash) ?? [];
   const stop = STOP_IDS.find((s) => s === id) as StopId | undefined;
   if (!stop) return timeline;
   const panel: Panel = word === 'read' ? 'summary' : word === 'more' ? 'expanded' : 'closed';
   const canOpen = panel === 'expanded' ? openableExhibit(stop) : hasPanel(stop);
-  return { screen: 'hall', stop, panel: canOpen ? panel : 'closed' };
+  return { screen: 'hall', mode: mode as Mode, stop, panel: canOpen ? panel : 'closed' };
 }
 
 /** Keeps the address and the app in step. Call once, before the first render. */

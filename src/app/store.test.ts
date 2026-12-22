@@ -43,3 +43,29 @@ it.each(['reset', 'stepBack', 'showTimeline'] as const)('puts the hall back toge
   useApp.getState()[action]();
   expect(useApp.getState()).toMatchObject({ apart: 0, hiddenParts: [] });
 });
+
+it('follows the teaching route and stops at both ends', () => {
+  useApp.getState().enter('teacher');
+  useApp.getState().step(-1);
+  const visited = [];
+  for (let i = 0; i < 9; i++) {
+    const { stop, panel } = useApp.getState();
+    visited.push(`${stop} ${panel}`);
+    useApp.getState().step(1);
+  }
+  expect(visited).toEqual([
+    'overview closed',
+    ...STOP_IDS.slice(1, 7).map((id) => `${id} summary`),
+    'reactions closed',
+    'reactions closed',
+  ]);
+});
+
+it('keeps the exhibit open when the mode changes, and hides labels for the teacher', () => {
+  useApp.getState().open('pugin-armoire');
+  useApp.getState().setPanel('expanded');
+  useApp.getState().setMode('teacher');
+  expect(useApp.getState()).toMatchObject({ stop: 'pugin-armoire', panel: 'expanded', labels: false });
+  useApp.getState().setMode('student');
+  expect(useApp.getState()).toMatchObject({ stop: 'pugin-armoire', panel: 'expanded', labels: true });
+});

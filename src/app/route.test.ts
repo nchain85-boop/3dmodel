@@ -3,7 +3,7 @@ import { STOP_IDS } from '../content/schema.ts';
 import { fromHash, toHash } from './route.ts';
 
 it.each(STOP_IDS)('%s keeps its place in an address', (stop) => {
-  const place = { screen: 'hall', stop, panel: 'closed' } as const;
+  const place = { screen: 'hall', mode: 'teacher', stop, panel: 'closed' } as const;
   expect(fromHash(toHash(place))).toEqual(place);
 });
 

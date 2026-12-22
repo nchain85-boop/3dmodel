@@ -1,12 +1,15 @@
 import { create } from 'zustand';
-import type { BuildingPart, StopId } from '../content/schema.ts';
+import { openableExhibit } from '../content/content.ts';
+import { type BuildingPart, STOP_IDS, type StopId } from '../content/schema.ts';
 
+export type Mode = 'student' | 'teacher';
 export type Screen = 'timeline' | 'hall';
 export type Panel = 'closed' | 'summary' | 'expanded';
 
 /** The part of the state that an address describes. */
 export interface Place {
   screen: Screen;
+  mode: Mode;
   stop: StopId;
   panel: Panel;
 }
@@ -14,12 +17,21 @@ export interface Place {
 interface AppState extends Place {
   /** Labels above the exhibits. */
   labels: boolean;
+  /** The teacher's script. It shows in teacher mode only. */
+  script: boolean;
   /** How far the hall is pulled apart, from 0 to 1. */
   apart: number;
   hiddenParts: BuildingPart[];
   /** Goes up each time the user asks for the starting view again. */
   resetCount: number;
   showTimeline: () => void;
+  /** Starts at the overview. */
+  enter: (mode: Mode) => void;
+  /** Changes mode without leaving the stop or closing its panel. */
+  setMode: (mode: Mode) => void;
+  /** Along the teaching route: 1 for the next stop and -1 for the one before. */
+  step: (by: 1 | -1) => void;
+  toggleScript: () => void;
   goTo: (stop: StopId) => void;
   /** Goes to a stop and opens its panel. */
   open: (stop: StopId) => void;
@@ -33,20 +45,35 @@ interface AppState extends Place {
   reset: () => void;
 }
 
+/** Teachers choose when to point things out, so their labels start hidden. */
+const modeStart = (mode: Mode) => ({ mode, labels: mode === 'student' });
 const WHOLE = { apart: 0, hiddenParts: [] as BuildingPart[] };
 
-export const useApp = create<AppState>()((set) => ({
+export const useApp = create<AppState>()((set, get) => ({
   screen: 'timeline',
+  ...modeStart('student'),
+  script: true,
   stop: 'overview',
   panel: 'closed',
-  labels: true,
   ...WHOLE,
   resetCount: 0,
   showTimeline: () => set({ screen: 'timeline', stop: 'overview', panel: 'closed', ...WHOLE }),
+  enter: (mode) => set({ ...modeStart(mode), screen: 'hall', stop: 'overview', panel: 'closed', ...WHOLE }),
+  setMode: (mode) => set(modeStart(mode)),
+  step: (by) => {
+    const next = STOP_IDS[STOP_IDS.indexOf(get().stop) + by];
+    if (next) get().goTo(next);
+  },
+  toggleScript: () => set((s) => ({ script: !s.script })),
   goTo: (stop) =>
-    set((s) => (s.screen === 'hall' && s.stop === stop ? s : { screen: 'hall', stop, panel: 'closed', ...WHOLE })),
+    set((s) => {
+      if (s.screen === 'hall' && s.stop === stop) return s;
+      // In teacher mode each explanation opens by itself.
+      const panel = s.mode === 'teacher' && openableExhibit(stop) ? 'summary' : 'closed';
+      return { screen: 'hall', stop, panel, ...WHOLE };
+    }),
   open: (stop) => set({ screen: 'hall', stop, panel: 'summary', ...WHOLE }),
-  setPlace: (place) => set({ ...place, ...WHOLE }),
+  setPlace: (place) => set((s) => ({ ...(place.mode === s.mode ? {} : modeStart(place.mode)), ...place, ...WHOLE })),
   setPanel: (panel) => set(panel === 'closed' ? { panel, ...WHOLE } : { panel }),
   stepBack: () => set((s) => (s.panel === 'expanded' ? { panel: 'summary' } : { panel: 'closed', ...WHOLE })),
   toggleLabels: () => set((s) => ({ labels: !s.labels })),

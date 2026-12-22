@@ -45,7 +45,7 @@ function parseList<T extends z.ZodType>(file: string, schema: T, value: Json, pr
 }
 
 /** Every path to a piece of text, so two languages can be compared. */
-function textKeys(value: Json, path = ''): string[] {
+export function textKeys(value: Json, path = ''): string[] {
   if (typeof value === 'string') return [path];
   if (value === null || typeof value !== 'object') return [];
   return Object.entries(value).flatMap(([key, child]) => textKeys(child, path ? `${path}.${key}` : key));

@@ -32,7 +32,17 @@ Add one of these to the address of the page:
 | `#/great-exhibition/student/pugin-armoire/read` | The armoire with its panel open |
 | `#/great-exhibition/student/overview/read` | "How it was built" |
 
-The exhibit names are the `id` values in `src/data/exhibits.json`.
+Use `teacher` in place of `student` to open the same place in teacher mode. The exhibit names are the `id` values in `src/data/exhibits.json`.
+
+## Teacher mode
+
+Next and Back follow the fixed route. The arrow keys and a presentation remote do the same, and S hides or shows the script.
+
+The scripts are the `teacherScript` entries in `src/text/en/exhibits.json`, and `scripts` in `src/text/en/ui.json`. They are public, like every file of the site.
+
+## Add a language
+
+`?lang=zh` before the `#` shows a short Chinese trial from `src/text-trial/zh`. Text that is not translated stays in English. A complete language belongs in `src/text`, where the build reports every missing entry.
 
 ## Change the content
 

@@ -29,7 +29,7 @@ function Influences() {
 }
 
 function Bar({ entry }: { entry: TimelineEntry }) {
-  const goTo = useApp((s) => s.goTo);
+  const enter = useApp((s) => s.enter);
   const { name, note } = timelineText[entry.id]!;
   const oneYear = entry.start === entry.end;
   const years = oneYear ? entry.start : `${entry.start}–${entry.end}`;
@@ -44,9 +44,14 @@ function Bar({ entry }: { entry: TimelineEntry }) {
         </h2>
         <p>{note}</p>
         {entry.open ? (
-          <button type="button" onClick={() => goTo('overview')}>
-            {ui.enterHall}
-          </button>
+          <div className="ways-in">
+            <button type="button" onClick={() => enter('student')}>
+              {ui.enterHall}
+            </button>
+            <button type="button" className="quiet" onClick={() => enter('teacher')}>
+              {ui.teachHall}
+            </button>
+          </div>
         ) : (
           <p className="later">{ui.comingLater}</p>
         )}

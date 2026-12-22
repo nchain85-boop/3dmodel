@@ -4,22 +4,30 @@ import timelineJson from '../data/timeline.json';
 import exhibitTextJson from '../text/en/exhibits.json';
 import timelineTextJson from '../text/en/timeline.json';
 import uiJson from '../text/en/ui.json';
+import zhExhibitTextJson from '../text-trial/zh/exhibits.json';
+import zhUiJson from '../text-trial/zh/ui.json';
+import { language, overlay } from './language.ts';
 import type { BuildingPart, Exhibit, ExhibitId, ExhibitText, Fact, Source, StopId, TimelineEntry } from './schema.ts';
 
 // scripts/check-content.ts checks these files against the schema before every build.
 export const exhibits = (exhibitsJson as Exhibit[]).toSorted((a, b) => a.order - b.order);
-export const exhibitText = exhibitTextJson as Record<ExhibitId, ExhibitText>;
+const isChinese = language === 'zh';
+export const exhibitText = overlay(exhibitTextJson, isChinese ? zhExhibitTextJson : undefined) as Record<ExhibitId, ExhibitText>;
 export const sources = new Map((sourcesJson as Source[]).map((s) => [s.id, s]));
 export const timeline = timelineJson as TimelineEntry[];
 export const timelineText = timelineTextJson as Record<string, { name: string; note: string }>;
-export const ui = uiJson;
-export const partText = uiJson.build.parts as Record<BuildingPart, Fact & { name: string; material: string }>;
+export const ui = overlay(uiJson, isChinese ? zhUiJson : undefined);
+export const partText = ui.build.parts as Record<BuildingPart, Fact & { name: string; material: string }>;
 
 /** The exhibit at a stop, if its text is complete enough to open. */
 export const openableExhibit = (id: StopId) => exhibits.find((e) => e.id === id && exhibitText[e.id].expanded);
 
 /** The overview opens a panel about the building itself. */
 export const hasPanel = (id: StopId) => id === 'overview' || openableExhibit(id) !== undefined;
+
+/** What the teacher says at a stop. */
+export const scriptFor = (id: StopId) =>
+  id === 'overview' || id === 'reactions' ? ui.scripts[id] : exhibitText[id].teacherScript;
 
 export interface StopLabel {
   /** Short name for the toolbar. */

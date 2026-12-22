@@ -121,5 +121,19 @@
       }
     }
   },
-  "heightOnly": "{height} cm high"
+  "heightOnly": "{height} cm high",
+  "translationNote": "",
+  "teachHall": "Teach this hall",
+  "teacherMode": "Teacher mode",
+  "studentMode": "Student mode",
+  "next": "Next",
+  "back": "Back",
+  "stepCount": "Stop {step} of {total}",
+  "scriptLabel": "Script",
+  "hideScript": "Hide script (S)",
+  "showScript": "Show script (S)",
+  "scripts": {
+    "overview": "Welcome to the Great Exhibition, London, 1851. More than six million visits were made here in five and a half months. Look at the building before the objects. It is made of iron, timber and glass, in parts that repeat. Choose “See how it was built” to pull it apart. Ask the class: what does this building say about the people who made it?",
+    "reactions": "We have now seen six objects, from a plain machine to a richly carved cabinet. Ask the class to choose the one they would praise and the one they would criticise, and to give a reason for each. Then ask who should decide what good design is: the maker, the buyer, the critic or the machine."
+  }
 }

@@ -5,6 +5,7 @@ import { ExhibitPanel } from './ExhibitPanel.tsx';
 import { Hotspots } from './Hotspots.tsx';
 import { PartLabels } from './PartLabels.tsx';
 import { useApp } from './store.ts';
+import { TeacherBar } from './TeacherBar.tsx';
 import { Timeline } from './Timeline.tsx';
 import { Toolbar } from './Toolbar.tsx';
 
@@ -67,35 +68,67 @@ function Caption() {
   );
 }
 
+function TopRight() {
+  const { mode, setMode } = useApp();
+  const other = mode === 'student' ? 'teacher' : 'student';
+  return (
+    <div className="help">
+      {mode === 'student' && <p>{ui.help}</p>}
+      <button type="button" className="quiet" onClick={() => setMode(other)}>
+        {other === 'teacher' ? ui.teacherMode : ui.studentMode}
+      </button>
+    </div>
+  );
+}
+
+/** Next and Back for the arrow keys, and for the page keys that presentation remotes send. */
+const STEP_KEYS: Record<string, 1 | -1> = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
+
+function onKey(e: KeyboardEvent) {
+  const { mode, step, stepBack, toggleScript } = useApp.getState();
+  if (e.key === 'Escape') stepBack();
+  if (mode !== 'teacher' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key.toLowerCase() === 's') toggleScript();
+  // The slider uses the same keys.
+  const onSlider = e.target instanceof HTMLInputElement && e.target.type === 'range';
+  const by = STEP_KEYS[e.key];
+  if (!by || onSlider) return;
+  e.preventDefault();
+  step(by);
+}
+
 function HallScreen() {
   const [canDraw] = useState(hasWebGL);
-  const { stop, panel, stepBack } = useApp();
+  const { mode, stop, panel } = useApp();
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && stepBack();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [stepBack]);
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle('large-text', mode === 'teacher');
+    return () => document.documentElement.classList.remove('large-text');
+  }, [mode]);
 
   if (!canDraw) return <PlainList />;
   const isOpen = panel !== 'closed';
   const exhibit = openableExhibit(stop);
   return (
-    <div className={isOpen ? 'app with-panel' : 'app'}>
+    <div className={`app ${mode}${isOpen ? ' with-panel' : ''}`}>
       <div className="stage">
         <Suspense fallback={<p className="loading">{ui.loading}</p>}>
           <Scene />
         </Suspense>
         <Hotspots />
         <PartLabels />
+        {!isOpen && <Caption />}
       </div>
       <Header />
-      <p className="help">{ui.help}</p>
+      <TopRight />
       <output id="fps" />
+      {ui.translationNote && <p className="translation-note">{ui.translationNote}</p>}
       {isOpen && (exhibit ? <ExhibitPanel exhibit={exhibit} /> : <BuildPanel />)}
-      <div className="foot">
-        {!isOpen && <Caption />}
-        <Toolbar />
-      </div>
+      {mode === 'teacher' && <TeacherBar />}
+      <Toolbar />
     </div>
   );
 }
