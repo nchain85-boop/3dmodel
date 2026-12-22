@@ -116,8 +116,7 @@ function CrystalFountain(t: Tones) {
 /** Two leaning legs carry a steam cylinder. The hammer head drops between them onto the anvil. */
 function SteamHammer(t: Tones) {
   return (
-    <>
-      <Block {...t} color={THEME.stand} size={[4.2, 0.3, 2.6]} at={[0, 0.15, 0]} />
+    <group position-y={-0.3}>
       {[-1, 1].map((side) => (
         <group key={side}>
           <Block {...t} size={[0.5, 3.4, 0.9]} at={[side * 1.15, 1.95, 0]} turn={[0, 0, side * 0.24]} />
@@ -130,7 +129,7 @@ function SteamHammer(t: Tones) {
       <Drum {...t} top={0.09} bottom={0.09} height={1.2} sides={10} at={[0, 2.9, 0]} />
       <Block {...t} size={[0.75, 0.8, 0.7]} at={[0, 2.05, 0]} />
       <Block {...t} size={[0.8, 0.7, 0.8]} at={[0, 0.65, 0]} />
-    </>
+    </group>
   );
 }
 

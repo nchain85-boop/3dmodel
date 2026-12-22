@@ -39,6 +39,24 @@ def triangles(o):
     return sum(len(p.vertices) - 2 for p in o.data.polygons)
 
 
+def lettering(words, height, depth, spacing=1.0):
+    """Raised letters that face +z, centred on the origin."""
+    from shapes import Shape
+
+    curve = bpy.data.curves.new("words", "FONT")
+    curve.body, curve.size, curve.extrude, curve.bevel_depth = words, height * 1.4, depth / 2, depth * 0.15
+    curve.align_x, curve.align_y, curve.space_character, curve.resolution_u = "CENTER", "CENTER", spacing, 3
+    o = bpy.data.objects.new("words", curve)
+    bpy.context.collection.objects.link(o)
+    select(o)
+    bpy.ops.object.convert(target="MESH")
+    mesh = bpy.context.object.data
+    mesh.calc_loop_triangles()
+    shape = Shape([v.co[:] for v in mesh.vertices], [t.vertices[:] for t in mesh.loop_triangles])
+    bpy.data.objects.remove(bpy.context.object)
+    return shape
+
+
 def material(name, color, metal=0.0, rough=0.5, picture=None, relief=None, alpha=1.0, folder=None, surface=None):
     """Plain glTF settings only, so that the page shows what is set here. The colour is linear."""
     m = bpy.data.materials.new(name)

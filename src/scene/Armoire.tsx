@@ -1,5 +1,5 @@
 import { useLoader, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo } from 'react';
 import {
   BufferAttribute,
   CanvasTexture,
@@ -15,7 +15,7 @@ import {
 } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KeepDrawn, useReflections } from './Carved.tsx';
+import { KeepDrawn, useNear, useReflections } from './Carved.tsx';
 import { armoireParts, DEVICE_COUNT } from './armoireParts.ts';
 import { Ink } from './Ink.tsx';
 import { THEME } from './theme.ts';
@@ -233,16 +233,14 @@ function grainFromFront(part: Mesh) {
 
 /** A detailed model keeps its own colours. Its plinth shows that it is selected. */
 export function Armoire({ selected }: { selected: boolean }) {
-  // The carved model is fetched on the first visit, so that the hall itself opens quickly.
-  const [visited, setVisited] = useState(selected);
-  if (selected && !visited) setVisited(true);
+  const near = useNear(selected);
   const reflections = useReflections();
   const drawn = <DrawnArmoire reflections={reflections} />;
   const shields = useMemo(drawShields, []);
   useEffect(() => () => shields.dispose(), [shields]);
   return (
     <>
-      {visited ? (
+      {near ? (
         <KeepDrawn drawn={drawn}>
           <Suspense fallback={drawn}>
             <CarvedArmoire reflections={reflections} />

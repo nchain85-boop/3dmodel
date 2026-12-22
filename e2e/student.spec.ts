@@ -168,7 +168,7 @@ test('without 3D, the same text is shown as a list', async ({ page }) => {
   await expect(page.getByText('84,000')).toBeVisible();
 });
 
-for (const [button, file] of [['6 Furniture', 'armoire'], ['5 Metalwork', 'casket'], ['4 Ceramics', 'centrepiece']] as const)
+for (const [button, file] of [['6 Furniture', 'armoire'], ['5 Metalwork', 'casket'], ['4 Ceramics', 'centrepiece'], ['1 Machinery', 'hammer'], ['3 Glass', 'fountain']] as const)
   test(`the carved ${file} is fetched only when it is opened`, async ({ page }) => {
     const models: string[] = [];
     page.on('response', (r) => {
