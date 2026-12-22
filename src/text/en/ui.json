@@ -19,5 +19,23 @@
     "exact-page": "Exact page",
     "original-date": "When he first wrote it",
     "punctuation-and-page": "Punctuation and page"
+  },
+  "categories": {
+    "machinery": "Machinery",
+    "textiles": "Textiles",
+    "glass": "Glass",
+    "ceramics": "Ceramics",
+    "metalwork": "Metalwork",
+    "furniture": "Furniture"
+  },
+  "captions": {
+    "overview": {
+      "name": "The hall",
+      "detail": "Cast and wrought iron, timber and glass"
+    },
+    "reactions": {
+      "name": "Reading stand",
+      "detail": "What people said about the Exhibition"
+    }
   }
 }

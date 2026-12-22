@@ -1,0 +1,75 @@
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useRef } from 'react';
+import { useApp } from '../app/store.ts';
+import { ui } from '../content/content.ts';
+import { CameraRig } from './CameraRig.tsx';
+import { Exhibits } from './ExhibitModel.tsx';
+import { Hall } from './Hall.tsx';
+import { TRANSEPT_Z } from './layout.ts';
+import { cameraAt, STOPS } from './stops.ts';
+import { THEME } from './theme.ts';
+
+/** Add ?fps to the address to measure speed on a classroom computer. */
+const MEASURE = new URLSearchParams(location.search).has('fps');
+
+function FrameCounter() {
+  const count = useRef({ frames: 0, since: 0 });
+  useFrame(({ clock }) => {
+    const c = count.current;
+    c.frames++;
+    const elapsed = clock.elapsedTime - c.since;
+    if (elapsed < 1) return;
+    const box = document.getElementById('fps');
+    if (box) box.textContent = `${Math.round(c.frames / elapsed)} ${ui.framesPerSecond}`;
+    count.current = { frames: 0, since: clock.elapsedTime };
+  });
+  return null;
+}
+
+function Sun() {
+  const gl = useThree((s) => s.gl);
+  useEffect(() => {
+    // Nothing in the hall moves, so its shadows are drawn once.
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = true;
+  }, [gl]);
+  return (
+    <directionalLight
+      color="#fff4de"
+      intensity={1.5}
+      position={[30, 70, TRANSEPT_Z + 38]}
+      castShadow
+      shadow-mapSize={[2048, 2048]}
+      shadow-bias={-0.0006}
+      ref={(light) => {
+        light?.target.position.set(0, 0, TRANSEPT_Z);
+        light?.target.updateMatrixWorld();
+      }}
+    >
+      <orthographicCamera attach="shadow-camera" args={[-50, 50, 55, -55, 1, 200]} />
+    </directionalLight>
+  );
+}
+
+export function Scene() {
+  const stop = useApp((s) => s.stop);
+  return (
+    <Canvas
+      shadows="percentage"
+      dpr={[1, 1.5]}
+      frameloop={MEASURE ? 'always' : 'demand'}
+      camera={{ fov: 58, near: 0.1, far: 500, position: [...cameraAt(STOPS.overview)] }}
+      aria-label={ui.sceneLabel}
+      role="img"
+    >
+      <color attach="background" args={[THEME.paper]} />
+      <fog attach="fog" args={[THEME.paper, 45, 120]} />
+      <hemisphereLight args={['#fdf8ee', '#d8ccb0', 2.9]} />
+      <Sun />
+      <Hall />
+      <Exhibits selected={stop} />
+      <CameraRig />
+      {MEASURE && <FrameCounter />}
+    </Canvas>
+  );
+}

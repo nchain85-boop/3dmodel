@@ -1,0 +1,40 @@
+# From the Victorian Era to Art Nouveau
+
+Interactive 3D courseware for design history. Phase 1 is the Great Exhibition at the Crystal Palace, London, 1851.
+
+The hall is simplified for teaching. It is not a full reconstruction.
+
+Open it at https://nchain85-boop.github.io/3dmodel/
+
+## Run it
+
+Needs Node 22 or newer.
+
+```sh
+npm install
+npm run dev        # work on it
+npm test           # quick tests
+npm run build      # check the content, then build into dist/
+npm run test:e2e   # browser tests, after a build
+```
+
+Every push to `main` tests, builds and publishes the page.
+
+To measure speed on a classroom computer, add `?fps` to the address.
+
+## Change the content
+
+| What | Where |
+| --- | --- |
+| Exhibits, their order and models | `src/data/exhibits.json` |
+| Reactions: type, date, source, status | `src/data/reactions.json` |
+| Sources | `src/data/sources.json` |
+| Timeline dates | `src/data/timeline.json` |
+| All wording, in English | `src/text/en/` |
+
+The build stops with a message if a reaction has no source, or if wording is missing for any entry.
+
+## Replace a placeholder with a detailed model
+
+1. Put the GLB file in `public/models/`. It should stand on y = 0, face +z and use metres.
+2. In `src/data/exhibits.json`, change that exhibit's `model` to `{ "kind": "glb", "file": "name.glb" }`.

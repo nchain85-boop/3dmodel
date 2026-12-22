@@ -1,0 +1,21 @@
+/** Atlas plate: everything is drawn on old paper in brown ink. Glass blue marks the selected exhibit only. */
+export const THEME = {
+  paper: '#e4d5b0',
+  ink: '#3b2a17',
+  iron: '#a9936a',
+  column: '#b9a272',
+  capital: '#8d6c33',
+  timber: '#a06a3c',
+  glass: '#a9c4c0',
+  sash: '#5d4a2c',
+  floor: '#d3bd8c',
+  floorLine: '#8a7145',
+  ground: '#d8c79d',
+  stand: '#b0935c',
+  object: '#cdb27a',
+  selected: '#a6d3e4',
+  selectedInk: '#23505d',
+  water: '#8fb3b0',
+  trunk: '#8f7048',
+  leaves: ['#929d68', '#7e8a58'],
+} as const;
